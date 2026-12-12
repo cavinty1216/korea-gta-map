@@ -17,7 +17,7 @@ const SAT_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Im
 const B3D_ZOOM = 14.8;
 const B3D_PITCH = 60;
 const B3D_OPACITY = 0.92;
-const B3D_SAT_OPACITY = 0.7;
+const B3D_SAT_OPACITY = 0.75;
 const B3D_HEIGHT = ['max', 3.5, ['*', ['coalesce', ['get', 'render_height'], 9], 1.45]];
 const B3D_BASE = ['coalesce', ['get', 'render_min_height'], 0];
 const KOREA_BOUNDS = [[124.3, 32.5], [132.2, 39.0]];
@@ -97,7 +97,7 @@ const THEMES = {
     rail: '#c4b0d6', building: '#f0e4d0', building3d: '#f8efe0', buildingLine: '#d7c4a8',
     boundary: '#b6a8bd', label: '#3a2f43', halo: '#fdf8ef',
     accent: '#ff2e93', accent2: '#6ce8d8',
-    light: { anchor: 'viewport', color: '#ffffff', intensity: 1.0, position: [1.25, 205, 42] },
+    light: { anchor: 'viewport', color: '#ffffff', intensity: 0.8, position: [1.15, 215, 36] },
     b3dColor: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
       0, '#ffffff', 10, '#eef5ff', 28, '#dceaff', 70, '#c3d9ff', 140, '#aecbff'],
     b3dGlass: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
@@ -115,7 +115,7 @@ const THEMES = {
     rail: '#5c626a', building: '#3a3f45', building3d: '#4a5057', buildingLine: '#1b1e21',
     boundary: '#6d757d', label: '#eef2f6', halo: '#0b0d10',
     accent: '#a855f7', accent2: '#facc15',
-    light: { anchor: 'viewport', color: '#ffe6a6', intensity: 1.0, position: [1.45, 195, 48] },
+    light: { anchor: 'viewport', color: '#ffe6a6', intensity: 0.9, position: [1.3, 200, 42] },
     b3dColor: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
       0, '#2b3138', 10, '#39424b', 30, '#4d5660', 70, '#6a6f76', 140, '#a8a05f'],
     b3dGlass: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
@@ -468,6 +468,15 @@ const SAT_FADE = [
   'landcover_wetland', 'landcover_sand', 'aeroway_fill', 'water',
 ];
 const satOrigOpacity = new Map();
+const SAT_PAINT_DEFAULTS = { 'fill-opacity': 1, 'line-opacity': 1 };
+
+function satRememberPaint(id, prop) {
+  const key = `${id}|${prop}`;
+  if (satOrigOpacity.has(key)) return;
+  let prev;
+  try { prev = map.getPaintProperty(id, prop); } catch (e) { prev = undefined; }
+  satOrigOpacity.set(key, prev === undefined ? null : prev);
+}
 
 function setVis(id, on) {
   try { map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); } catch (e) { /* ignore */ }
@@ -495,21 +504,30 @@ function ensureSatelliteLayer() {
 }
 
 function applySatelliteBlend(on) {
+  if (!on) {
+    for (const [key, prev] of satOrigOpacity) {
+      const cut = key.lastIndexOf('|');
+      const id = key.slice(0, cut), prop = key.slice(cut + 1);
+      try { map.setPaintProperty(id, prop, prev === null ? SAT_PAINT_DEFAULTS[prop] : prev); } catch (e) { /* ignore */ }
+    }
+    satOrigOpacity.clear();
+    return;
+  }
+  // flat landuse/landcover fills would hide the photo it is drawn over
   for (const id of SAT_FADE) {
     if (!map.getLayer(id)) continue;
-    if (on) {
-      if (!satOrigOpacity.has(id)) {
-        let prev;
-        try { prev = map.getPaintProperty(id, 'fill-opacity'); } catch (e) { prev = undefined; }
-        satOrigOpacity.set(id, prev === undefined ? null : prev);
-      }
-      try { map.setPaintProperty(id, 'fill-opacity', 0); } catch (e) { /* ignore */ }
-    } else if (satOrigOpacity.has(id)) {
-      const prev = satOrigOpacity.get(id);
-      try { map.setPaintProperty(id, 'fill-opacity', prev === null ? 1 : prev); } catch (e) { /* ignore */ }
-    }
+    satRememberPaint(id, 'fill-opacity');
+    try { map.setPaintProperty(id, 'fill-opacity', 0); } catch (e) { /* ignore */ }
   }
-  if (!on) satOrigOpacity.clear();
+  // keep the roads readable but let the image show through instead of neon ribbons
+  const layers = (map.getStyle() && map.getStyle().layers) || [];
+  for (const l of layers) {
+    if (l.type !== 'line') continue;
+    const id = l.id;
+    if (!(id === 'road_area_pattern' || /^(road|tunnel|bridge)_/.test(id))) continue;
+    satRememberPaint(id, 'line-opacity');
+    try { map.setPaintProperty(id, 'line-opacity', 0.42); } catch (e) { /* ignore */ }
+  }
 }
 
 const LAYER_DEFS = [
