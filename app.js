@@ -547,7 +547,7 @@ function selectSpot(spot, opts = {}) {
   $('#infoTitle').textContent = spot.ko;
   $('#infoEn').textContent = spot.en;
   $('#infoDesc').textContent = spot.desc;
-  $('#infoCoords').textContent = `${spot.lat.toFixed(4)}°N  ${spot.lon.toFixed(4)}°E  ·  ${cat.icon} ${spot.city}`;
+  $('#infoCoords').textContent = `${spot.lat.toFixed(4)}°N  ${spot.lon.toFixed(4)}°E  ·  ${cat.label} · ${spot.city}`;
   $('#btnWaypoint').textContent = 'SET WAYPOINT';
   reflectFavButton(spot);
   $('#infocard').classList.remove('hidden');
@@ -609,7 +609,7 @@ function resolveOrigin(dest) {
   if (cand && cand.lngLat && inKorea(cand.lngLat)) {
     const d = haversine(cand.lngLat, dest.lngLat);
     const nc = nearestCity(cand.lngLat);
-    if (d > 0.8 && d < 140 && nc && nc.dist < 22) {
+    if (d > 0.8 && d < 400 && nc && nc.dist < 22) {
       return { lngLat: cand.lngLat, name: `${nc.key} CENTER` };
     }
   }
