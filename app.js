@@ -38,6 +38,12 @@ const CITIES = {
 };
 const CITY_ORDER = ['SEOUL', 'SUWON', 'BUSAN', 'INCHEON', 'JEJU', 'GYEONGJU', 'GANGNEUNG', 'DAEJEON', 'JEONJU', 'DAEGU', 'GWANGJU', 'CHUNCHEON'];
 
+const CITY_REP = {
+  SEOUL: 'gyeongbokgung', SUWON: 'hwaseong-haenggung', BUSAN: 'haeundae', INCHEON: 'songdo',
+  JEJU: 'seongsan', GYEONGJU: 'bulguksa', GANGNEUNG: 'gyeongpo', DAEJEON: 'sungsimdang',
+  JEONJU: 'jeonju-hanok', DAEGU: 'seomun', GWANGJU: 'mudeungsan', CHUNCHEON: 'namiseom',
+};
+
 const CATS = {
   landmark: { label: 'LANDMARK', icon: '🏛', glyph: 'L', color: '#ffd166' },
   food:     { label: 'FOOD',     icon: '🍜', glyph: 'F', color: '#ff6b6b' },
@@ -353,10 +359,10 @@ async function boot() {
     map = new maplibregl.Map({
       container: 'map',
       style: buildStyle(state.theme),
-      bounds: KOREA_BOUNDS,
-      fitBoundsOptions: { padding: mapPadding(), maxZoom: 8.6 },
-      pitch: state.is3d ? 22 : 0,
-      bearing: -6,
+      center: [127.72, 36.05],
+      zoom: innerWidth < 700 ? 6.0 : 7.0,
+      pitch: state.is3d ? 18 : 0,
+      bearing: -4,
       maxPitch: 72,
       minZoom: 4.6,
       maxZoom: 18,
@@ -441,6 +447,7 @@ function onZoomForLabels() {
   lastZoomBand = band;
   document.body.dataset.zoomBand = band;
   document.body.classList.toggle('show-labels', band === 'near');
+  filterMarkers();
 }
 
 function syncCompassHint() { /* reserved */ }
@@ -475,6 +482,7 @@ function filterMarkers() {
     let show = true;
     if (state.cat === 'fav') show = state.favs.has(id);
     else if (state.cat !== 'all') show = spot.cat === state.cat;
+    if (show && lastZoomBand === 'far' && !state.favs.has(id)) show = CITY_REP[spot.city] === id;
     el.style.display = show ? '' : 'none';
   }
 }
@@ -955,8 +963,9 @@ function faceNorth() {
 
 function recenter() {
   if (!map) return;
-  map.fitBounds(KOREA_BOUNDS, {
-    padding: mapPadding(), maxZoom: 8.6, pitch: state.is3d ? 22 : 0, bearing: 0,
+  map.flyTo({
+    center: [127.72, 36.05], zoom: innerWidth < 700 ? 6.0 : 7.0,
+    pitch: state.is3d ? 18 : 0, bearing: 0,
     duration: reduceMotion ? 0 : 1500, essential: true,
   });
   closeCard();
