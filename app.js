@@ -115,6 +115,7 @@ const state = {
   waypointMode: false,
   is3d: localStorage.getItem(LS.view) !== '2d',
   selected: null,
+  suppressClickUntil: 0,
   waypoint: null,
   origin: null,
   course: null,
@@ -555,6 +556,7 @@ function spotById(id) { return window.SPOTS.find(s => s.id === id); }
 
 function selectSpot(spot, opts = {}) {
   if (!spot) return;
+  state.suppressClickUntil = Date.now() + 600;
   blip(700 + Math.random() * 80, 0.05, 'triangle');
   // remember where we were before flying, as a route origin
   if (map) {
@@ -692,6 +694,7 @@ function clearWaypoint() {
 }
 
 function onMapClick(ev) {
+  if (Date.now() < state.suppressClickUntil) return;
   if (state.waypointMode) {
     const name = `CUSTOM ${ev.lngLat.lat.toFixed(2)}, ${ev.lngLat.lng.toFixed(2)}`;
     dropCustomPin([ev.lngLat.lng, ev.lngLat.lat]);
