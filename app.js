@@ -479,6 +479,10 @@ function buildMarkers() {
     el.style.setProperty('--pin-c', cat.color);
     el.setAttribute('aria-label', `${spot.ko} — ${spot.en}`);
     el.innerHTML = `<span class="pin-dot">${cat.glyph}</span><span class="pin-label">${escapeHtml(spot.ko)}</span>`;
+    // keep MapLibre from starting a drag on the marker (it would capture the pointer
+    // and swallow the click's mouseup)
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(type =>
+      el.addEventListener(type, ev => ev.stopPropagation(), { passive: true }));
     el.addEventListener('click', ev => {
       ev.stopPropagation();
       selectSpot(spot);
