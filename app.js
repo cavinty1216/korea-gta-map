@@ -12,7 +12,14 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
-const LS = { theme: 'kgm.theme', sound: 'kgm.sound', favs: 'kgm.favs', view: 'kgm.view' };
+const LS = { theme: 'kgm.theme', sound: 'kgm.sound', favs: 'kgm.favs', view: 'kgm.view', layers: 'kgm.layers' };
+const SAT_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const B3D_ZOOM = 14.8;
+const B3D_PITCH = 60;
+const B3D_OPACITY = 0.92;
+const B3D_SAT_OPACITY = 0.7;
+const B3D_HEIGHT = ['max', 3.5, ['*', ['coalesce', ['get', 'render_height'], 9], 1.45]];
+const B3D_BASE = ['coalesce', ['get', 'render_min_height'], 0];
 const KOREA_BOUNDS = [[124.3, 32.5], [132.2, 39.0]];
 
 function mapPadding() {
@@ -90,6 +97,11 @@ const THEMES = {
     rail: '#c4b0d6', building: '#f0e4d0', building3d: '#f8efe0', buildingLine: '#d7c4a8',
     boundary: '#b6a8bd', label: '#3a2f43', halo: '#fdf8ef',
     accent: '#ff2e93', accent2: '#6ce8d8',
+    light: { anchor: 'viewport', color: '#ffffff', intensity: 1.0, position: [1.25, 205, 42] },
+    b3dColor: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
+      0, '#ffffff', 10, '#eef5ff', 28, '#dceaff', 70, '#c3d9ff', 140, '#aecbff'],
+    b3dGlass: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
+      0, '#ffffff', 14, '#e7f2ff', 40, '#cfe4ff', 100, '#b2d2ff'],
   },
   gta5: {
     bg: '#1e2124', water: '#0e2433', waterway: '#15384c',
@@ -103,11 +115,33 @@ const THEMES = {
     rail: '#5c626a', building: '#3a3f45', building3d: '#4a5057', buildingLine: '#1b1e21',
     boundary: '#6d757d', label: '#eef2f6', halo: '#0b0d10',
     accent: '#a855f7', accent2: '#facc15',
+    light: { anchor: 'viewport', color: '#ffe6a6', intensity: 1.0, position: [1.45, 195, 48] },
+    b3dColor: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
+      0, '#2b3138', 10, '#39424b', 30, '#4d5660', 70, '#6a6f76', 140, '#a8a05f'],
+    b3dGlass: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
+      0, '#59626c', 14, '#68727d', 40, '#7e8894', 100, '#a9b2ba'],
   },
 };
 
+/* ---------------------------------------------------------------- layers */
+const LAYER_DEFAULTS = { buildings: true, satellite: false, roads: true, labels: true, markers: true };
+
+function loadLayers() {
+  const out = { ...LAYER_DEFAULTS };
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS.layers) || '{}');
+    for (const k of Object.keys(out)) if (typeof saved[k] === 'boolean') out[k] = saved[k];
+  } catch (e) { /* ignore */ }
+  return out;
+}
+
+function persistLayers() {
+  try { localStorage.setItem(LS.layers, JSON.stringify(state.layers)); } catch (e) { /* ignore */ }
+}
+
 /* ---------------------------------------------------------------- state */
 const state = {
+  layers: loadLayers(),
   theme: localStorage.getItem(LS.theme) === 'gta5' ? 'gta5' : 'gta6',
   sound: localStorage.getItem(LS.sound) !== 'off',
   favs: new Set(),
@@ -260,7 +294,16 @@ function flyToPoints(points, opts = {}) {
   });
 }
 
-function theme3dOpacity(t) { return t.bg === '#1e2124' ? 0.92 : 0.9; }
+/* 3D buildings melt into the satellite photo as a translucent glass volume */
+function syncB3dTone(m, theme) {
+  if (!m || !m.getLayer || !m.getLayer('building-3d')) return;
+  const t = THEMES[theme || state.theme] || THEMES.gta6;
+  const glass = !!state.layers.satellite;
+  try {
+    m.setPaintProperty('building-3d', 'fill-extrusion-color', glass ? t.b3dGlass : t.b3dColor);
+    m.setPaintProperty('building-3d', 'fill-extrusion-opacity', glass ? B3D_SAT_OPACITY : B3D_OPACITY);
+  } catch (e) { /* ignore */ }
+}
 
 function paintForLayer(id, type, t) {
   if (id === 'background') return { 'background-color': t.bg };
@@ -287,8 +330,11 @@ function paintForLayer(id, type, t) {
   if (id.startsWith('aeroway_')) return { 'line-color': t.aeroLine };
   if (id === 'building-3d') {
     return {
-      'fill-extrusion-color': t.building3d,
-      'fill-extrusion-opacity': theme3dOpacity(t),
+      'fill-extrusion-color': state.layers.satellite ? t.b3dGlass : t.b3dColor,
+      'fill-extrusion-height': B3D_HEIGHT,
+      'fill-extrusion-base': B3D_BASE,
+      'fill-extrusion-opacity': state.layers.satellite ? B3D_SAT_OPACITY : B3D_OPACITY,
+      'fill-extrusion-vertical-gradient': true,
     };
   }
   if (id === 'building') {
@@ -316,7 +362,7 @@ function paintForLayer(id, type, t) {
 function buildStyle(theme) {
   const t = THEMES[theme];
   const s = cloneStyle(styleTemplate);
-  s.light = { anchor: 'viewport', color: '#ffffff', intensity: 1.0 };
+  s.light = { ...t.light };
   s.layers = s.layers.filter(l => l.id !== 'natural_earth').map(l => {
     if (l.id.startsWith('poi') || l.id === 'label_other') {
       l.layout = { ...(l.layout || {}), visibility: 'none' };
@@ -343,6 +389,7 @@ function buildMiniStyle(theme) {
 function applyThemeToMap(m, theme) {
   if (!m || !m.getStyle || !m.getStyle()) return;
   const t = THEMES[theme];
+  try { if (m.setLight) m.setLight({ ...t.light }); } catch (e) { /* ignore */ }
   for (const l of m.getStyle().layers || []) {
     if (l.id.startsWith('route-') || l.id.startsWith('course-') || l.id === 'sel-ring' || l.id.startsWith('vb-')) continue;
     const props = paintForLayer(l.id, l.type, t);
@@ -363,6 +410,7 @@ function applyThemeToMap(m, theme) {
       try { m.setPaintProperty(id, prop, val); } catch (e) { /* ignore */ }
     }
   }
+  syncB3dTone(m, theme);
 }
 
 /* ---------------------------------------------------------------- overlay layers */
@@ -413,6 +461,163 @@ function addOverlayLayers() {
   }
 }
 
+/* ---------------------------------------------------------------- layers (satellite · roads · labels · 3D) */
+const SAT_FADE = [
+  'park', 'landuse_residential', 'landuse_hospital', 'landuse_school', 'landuse_cemetery',
+  'landuse_pitch', 'landuse_track', 'landcover_wood', 'landcover_grass', 'landcover_ice',
+  'landcover_wetland', 'landcover_sand', 'aeroway_fill', 'water',
+];
+const satOrigOpacity = new Map();
+
+function setVis(id, on) {
+  try { map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); } catch (e) { /* ignore */ }
+}
+
+/* satellite sits directly on the background: roads, buildings and labels stay on top of it */
+function ensureSatelliteLayer() {
+  if (!map || map.getSource('esri-sat')) return;
+  const layers = (map.getStyle() && map.getStyle().layers) || [];
+  const firstAbove = layers.find(l => l.id !== 'background');
+  map.addSource('esri-sat', {
+    type: 'raster',
+    tiles: [SAT_TILES],
+    tileSize: 256,
+    minzoom: 0,
+    maxzoom: 19,
+    attribution: 'Esri · Maxar · Earthstar Geographics',
+  });
+  map.addLayer({
+    id: 'esri-sat', type: 'raster', source: 'esri-sat',
+    layout: { visibility: state.layers.satellite ? 'visible' : 'none' },
+    paint: { 'raster-opacity': 1, 'raster-fade-duration': 260, 'raster-contrast': 0.04, 'raster-saturation': 0.06 },
+  }, firstAbove ? firstAbove.id : undefined);
+  satOrigOpacity.clear();
+}
+
+function applySatelliteBlend(on) {
+  for (const id of SAT_FADE) {
+    if (!map.getLayer(id)) continue;
+    if (on) {
+      if (!satOrigOpacity.has(id)) {
+        let prev;
+        try { prev = map.getPaintProperty(id, 'fill-opacity'); } catch (e) { prev = undefined; }
+        satOrigOpacity.set(id, prev === undefined ? null : prev);
+      }
+      try { map.setPaintProperty(id, 'fill-opacity', 0); } catch (e) { /* ignore */ }
+    } else if (satOrigOpacity.has(id)) {
+      const prev = satOrigOpacity.get(id);
+      try { map.setPaintProperty(id, 'fill-opacity', prev === null ? 1 : prev); } catch (e) { /* ignore */ }
+    }
+  }
+  if (!on) satOrigOpacity.clear();
+}
+
+const LAYER_DEFS = [
+  { key: 'buildings', icon: '🏢', ko: '3D 건물', en: '3D BUILDINGS' },
+  { key: 'satellite', icon: '🛰️', ko: '위성 사진', en: 'SATELLITE' },
+  { key: 'roads',     icon: '🛣️', ko: '도로망',   en: 'ROADS' },
+  { key: 'labels',    icon: '🏷️', ko: '지명·라벨', en: 'LABELS' },
+  { key: 'markers',   icon: '📍', ko: '스팟 핀',  en: 'MARKERS' },
+];
+
+function applyLayerState() {
+  if (!map || !map.getStyle) return;
+  const L = state.layers;
+  document.body.dataset.satellite = L.satellite ? 'on' : 'off';
+  const credit = $('#satCredit');
+  if (credit) credit.classList.toggle('hidden', !L.satellite);
+  try { ensureSatelliteLayer(); } catch (e) { /* ignore */ }
+  if (map.getLayer('esri-sat')) setVis('esri-sat', L.satellite);
+  applySatelliteBlend(!!L.satellite);
+
+  const layers = (map.getStyle() && map.getStyle().layers) || [];
+  for (const l of layers) {
+    const id = l.id;
+    if (id === 'esri-sat' || id === 'building' || id === 'building-3d') continue;
+    const isRoad = id === 'road_area_pattern' || /^(road|tunnel|bridge)_/.test(id);
+    if (isRoad) { setVis(id, L.roads); continue; }
+    if (l.type === 'symbol') {
+      // POI and 'label_other' stay hidden by design; the rest follows the labels toggle
+      if (/^poi/.test(id) || id === 'label_other') setVis(id, false);
+      else setVis(id, L.labels);
+    }
+  }
+
+  // buildings: 3D extrusions from the lowest zoom the tiles carry, flat footprints when 3D is off
+  if (map.getLayer('building-3d')) {
+    try { map.setLayerZoomRange('building-3d', 12, 24); } catch (e) { /* ignore */ }
+    setVis('building-3d', L.buildings);
+  }
+  if (map.getLayer('building')) {
+    try { map.setLayerZoomRange('building', 12, 24); } catch (e) { /* ignore */ }
+    setVis('building', !L.buildings);
+  }
+  syncB3dTone(map, state.theme);
+  filterMarkers();
+}
+
+function setLayer(key, on) {
+  if (!(key in state.layers)) return;
+  state.layers[key] = !!on;
+  persistLayers();
+  reflectLayerPanel();
+  applyLayerState();
+  const d = LAYER_DEFS.find(x => x.key === key) || { icon: '', ko: key };
+  toast(`${d.icon} ${d.ko} ${on ? 'ON' : 'OFF'}`.trim());
+  blip(on ? 780 : 420, 0.05, on ? 'triangle' : 'sine');
+}
+
+function buildLayerPanel() {
+  const box = $('#layerList');
+  if (!box) return;
+  box.innerHTML = LAYER_DEFS.map(d => `
+    <button class="layer-row" data-layer="${d.key}" role="switch" aria-checked="${state.layers[d.key]}">
+      <span class="lr-ico">${d.icon}</span>
+      <span class="lr-txt"><b>${d.ko}</b><small>${d.en}</small></span>
+      <span class="lr-sw" aria-hidden="true"><i></i></span>
+    </button>`).join('');
+  $$('.layer-row', box).forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.layer;
+    setLayer(key, !state.layers[key]);
+  }));
+  reflectLayerPanel();
+}
+
+function reflectLayerPanel() {
+  $$('.layer-row').forEach(btn => {
+    const on = !!state.layers[btn.dataset.layer];
+    btn.setAttribute('aria-checked', String(on));
+    btn.classList.toggle('is-on', on);
+  });
+  const th = $('#lpTheme');
+  if (th) th.textContent = state.theme === 'gta5' ? 'GTA 5' : 'GTA 6';
+  const btn = $('#btnLayers');
+  if (btn) btn.classList.toggle('is-on', state.layers.satellite);
+}
+
+function toggleLayersPanel(force) {
+  const panel = $('#layerPanel');
+  if (!panel) return;
+  const willOpen = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+  panel.classList.toggle('hidden', !willOpen);
+  $('#btnLayers').setAttribute('aria-expanded', String(willOpen));
+  if (willOpen) reflectLayerPanel();
+  blip(willOpen ? 700 : 480, 0.04);
+}
+
+/* one tap: satellite imagery + translucent 3D buildings, right in front of you */
+function sat3dPreset() {
+  state.layers.satellite = true;
+  state.layers.buildings = true;
+  persistLayers();
+  reflectLayerPanel();
+  applyLayerState();
+  toggleLayersPanel(false);
+  toggle3d(true, { silent: true });
+  toast('🛰️ 위성 + 🏢 3D 건물 뷰');
+  blip(880, 0.08, 'triangle', 0.05);
+}
+
 /* ---------------------------------------------------------------- map init */
 async function boot() {
   pruneMobileChrome();
@@ -420,6 +625,7 @@ async function boot() {
   setInterval(clockTick, 1000);
   buildCitySelect();
   buildGuideCards();
+  buildLayerPanel();
   bindUi();
   setTheme(state.theme, { silent: true, persist: false });
   setProgress(12, 'FETCHING VECTOR STYLE…');
@@ -460,10 +666,7 @@ async function boot() {
     buildMarkers();
     initMinimap();
     applyThemeToMap(map, state.theme);
-    try {
-      if (map.getLayer('building-3d')) map.setLayerZoomRange('building-3d', 14, 22);
-      if (map.getLayer('building')) map.setLayerZoomRange('building', 13, 14);
-    } catch (e) {}
+    applyLayerState();
     if (!state.is3d) map.setPitch(0);
     syncSector();
     onZoomForLabels();
@@ -476,8 +679,9 @@ async function boot() {
   });
 
   map.on('style.load', () => {
-    // re-apply palette whenever style is swapped/refreshed
+    // re-apply palette and layer choices whenever style is swapped/refreshed
     applyThemeToMap(map, state.theme);
+    applyLayerState();
   });
 
   map.on('move', onMapMove);
@@ -572,12 +776,17 @@ function buildMarkers() {
 }
 
 function filterMarkers() {
+  const on = state.layers.markers !== false;
   for (const [id, { el, spot }] of markers) {
     let show = true;
     if (state.cat === 'fav') show = state.favs.has(id);
     else if (state.cat !== 'all') show = spot.cat === state.cat;
     if (show && lastZoomBand === 'far' && !state.favs.has(id)) show = CITY_REP[spot.city] === id;
-    el.style.display = show ? '' : 'none';
+    el.style.display = (show && on) ? '' : 'none';
+  }
+  if (state.tempMarker && state.tempMarker.getElement) {
+    const t = state.tempMarker.getElement();
+    if (t) t.style.display = on ? '' : 'none';
   }
 }
 
@@ -1022,22 +1231,50 @@ function setTheme(theme, opts = {}) {
     toast(t === 'gta5' ? 'GTA 5 MODE — LOS SANTOS CLASSIC' : 'GTA 6 MODE — VICE PASTEL');
     blip(t === 'gta5' ? 300 : 820, 0.12, 'sawtooth', 0.04);
   }
+  reflectLayerPanel();
 }
 
 /* ---------------------------------------------------------------- 2D / 3D & view buttons */
-function toggle3d() {
+function toggle3d(force, opts = {}) {
   if (!map) return;
-  state.is3d = !state.is3d;
-  localStorage.setItem(LS.view, state.is3d ? '3d' : '2d');
-  map.easeTo({ pitch: state.is3d ? 55 : 0, duration: reduceMotion ? 0 : 800 });
-  $('#viewIco').textContent = state.is3d ? '3D' : '2D';
-  toast(state.is3d ? '3D VIEW' : '2D VIEW');
-  blip(state.is3d ? 620 : 520, 0.06);
+  const next = typeof force === 'boolean' ? force : !state.is3d;
+  state.is3d = next;
+  try { localStorage.setItem(LS.view, next ? '3d' : '2d'); } catch (e) { /* ignore */ }
+  $('#viewIco').textContent = next ? '3D' : '2D';
+  $('#btnView').classList.toggle('is-on', next);
+
+  if (!next) {
+    map.easeTo({ pitch: 0, duration: reduceMotion ? 0 : 700, essential: true });
+    if (!opts.silent) { toast('2D VIEW'); blip(520, 0.06); }
+    return;
+  }
+
+  // 3D is about the buildings: make sure that layer is on stage
+  if (!state.layers.buildings) {
+    state.layers.buildings = true;
+    persistLayers();
+    reflectLayerPanel();
+    applyLayerState();
+  }
+
+  const z = map.getZoom();
+  const c = map.getCenter();
+  if (z < 12) {
+    // national overview: land in the nearest city, where the buildings actually are
+    const nc = nearestCity([c.lng, c.lat]);
+    const dest = nc && inKorea(nc.center) ? nc.center.slice() : [c.lng, c.lat];
+    map.flyTo({ center: dest, zoom: B3D_ZOOM, pitch: B3D_PITCH, duration: reduceMotion ? 0 : 1900, essential: true });
+    if (!opts.silent) toast(`3D VIEW — ${nc ? nc.key : 'KOREA'} 건물 줌인`);
+  } else {
+    map.easeTo({ pitch: B3D_PITCH, zoom: Math.max(z, B3D_ZOOM), duration: reduceMotion ? 0 : 1300, essential: true });
+    if (!opts.silent) toast(z < B3D_ZOOM - 0.05 ? '3D VIEW — 건물 줌인' : '3D VIEW');
+  }
+  if (!opts.silent) blip(620, 0.06);
 }
 
 function rotateView() {
   if (!map) return;
-  if (map.getPitch() < 5) map.easeTo({ pitch: state.is3d ? 55 : 45, duration: 300 });
+  if (map.getPitch() < 5) map.easeTo({ pitch: state.is3d ? B3D_PITCH : 45, duration: 300 });
   map.easeTo({ bearing: map.getBearing() + 45, duration: reduceMotion ? 0 : 700 });
   blip(540, 0.06);
 }
@@ -1110,6 +1347,20 @@ function bindUi() {
   // theme switch
   $$('.mode').forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.mode)));
 
+  // layers panel
+  $('#btnLayers').addEventListener('click', () => toggleLayersPanel());
+  $('#layerClose').addEventListener('click', () => toggleLayersPanel(false));
+  const satBtn = $('#btnSat3d');
+  if (satBtn) satBtn.addEventListener('click', sat3dPreset);
+  document.addEventListener('pointerdown', ev => {
+    const panel = $('#layerPanel');
+    if (!panel || panel.classList.contains('hidden')) return;
+    const t = ev.target;
+    if (panel.contains(t)) return;
+    if (t && t.closest && t.closest('#btnLayers')) return;
+    toggleLayersPanel(false);
+  }, true);
+
   // right icons
   $('#btnView').addEventListener('click', toggle3d);
   $('#btnNorth').addEventListener('click', faceNorth);
@@ -1162,7 +1413,13 @@ function bindUi() {
     const typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
     if (typing && e.key !== 'Escape') return;
     const k = e.key.toLowerCase();
-    if (k === 'escape') { if (!$('#panel').classList.contains('hidden')) closePanel(); else closeCard(); return; }
+    if (k === 'escape') {
+      if (!$('#layerPanel').classList.contains('hidden')) toggleLayersPanel(false);
+      else if (!$('#panel').classList.contains('hidden')) closePanel();
+      else closeCard();
+      return;
+    }
+    if (k === 'l') toggleLayersPanel();
     if (k === 'r') recenter();
     else if (k === 't') toggle3d();
     else if (k === 'q') rotateView();
@@ -1193,6 +1450,7 @@ else boot();
 window.KGM = {
   get state() { return state; },
   get map() { return map; },
+  get layers() { return state.layers; },
   errors: KGM_ERRORS,
   theme: () => state.theme,
 };
