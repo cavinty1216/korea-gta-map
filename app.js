@@ -17,7 +17,7 @@ const SAT_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Im
 const B3D_ZOOM = 14.8;
 const B3D_PITCH = 60;
 const B3D_OPACITY = 0.92;
-const B3D_SAT_OPACITY = 0.75;
+const B3D_SAT_OPACITY = 0.62;
 const B3D_HEIGHT = ['max', 3.5, ['*', ['coalesce', ['get', 'render_height'], 9], 1.45]];
 const B3D_BASE = ['coalesce', ['get', 'render_min_height'], 0];
 const KOREA_BOUNDS = [[124.3, 32.5], [132.2, 39.0]];
@@ -101,7 +101,7 @@ const THEMES = {
     b3dColor: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
       0, '#ffffff', 10, '#eef5ff', 28, '#dceaff', 70, '#c3d9ff', 140, '#aecbff'],
     b3dGlass: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
-      0, '#ffffff', 14, '#e7f2ff', 40, '#cfe4ff', 100, '#b2d2ff'],
+      0, '#a9cbef', 14, '#9dbfe8', 40, '#86aeda', 100, '#6b93c6'],
   },
   gta5: {
     bg: '#1e2124', water: '#0e2433', waterway: '#15384c',
@@ -119,7 +119,7 @@ const THEMES = {
     b3dColor: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
       0, '#2b3138', 10, '#39424b', 30, '#4d5660', 70, '#6a6f76', 140, '#a8a05f'],
     b3dGlass: ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 10],
-      0, '#59626c', 14, '#68727d', 40, '#7e8894', 100, '#a9b2ba'],
+      0, '#c4ccd4', 14, '#b3bcc5', 40, '#9aa5b1', 100, '#7b8794'],
   },
 };
 
