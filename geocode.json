@@ -1,0 +1,658 @@
+[
+ {
+  "id": "gyeongbokgung",
+  "ko": "경복궁",
+  "en": "Gyeongbokgung Palace",
+  "city": "SEOUL",
+  "cat": "landmark",
+  "lat": 37.579754,
+  "lon": 126.9766818,
+  "display": "경복궁, 효자로, 적선동, 사직동, 종로구, 서울특별시, 03044, 대한민국"
+ },
+ {
+  "id": "nseoultower",
+  "ko": "N서울타워",
+  "en": "N Seoul Tower",
+  "city": "SEOUL",
+  "cat": "landmark",
+  "lat": 37.55127,
+  "lon": 126.9882805,
+  "display": "N서울타워 기프트샵, 서울한양도성 3코스 남산구간, 예장동, 필동, 중구, 서울특별시, 04340, 대한민국"
+ },
+ {
+  "id": "lotteworldtower",
+  "ko": "롯데월드타워",
+  "en": "Lotte World Tower",
+  "city": "SEOUL",
+  "cat": "landmark",
+  "lat": 37.5125537,
+  "lon": 127.102679,
+  "display": "롯데월드타워, 300, 올림픽로, 신천동, 잠실6동, 송파구, 서울특별시, 05551, 대한민국"
+ },
+ {
+  "id": "yeouido-hangang",
+  "ko": "여의도 한강공원",
+  "en": "Yeouido Hangang Park",
+  "city": "SEOUL",
+  "cat": "nature",
+  "lat": 37.5256731,
+  "lon": 126.9360586,
+  "display": "여의도한강공원, 330, 영등포구, 서울특별시, 07337, 대한민국"
+ },
+ {
+  "id": "hongdae",
+  "ko": "홍대입구",
+  "en": "Hongdae",
+  "city": "SEOUL",
+  "cat": "play",
+  "lat": 37.5566777,
+  "lon": 126.9236124,
+  "display": "홍대입구역, 양화로, 홍대거리, 동교동, 서교동, 마포구, 서울특별시, 04050, 대한민국"
+ },
+ {
+  "id": "gangnam",
+  "ko": "강남역",
+  "en": "Gangnam Station",
+  "city": "SEOUL",
+  "cat": "transit",
+  "lat": 37.4942635,
+  "lon": 127.0296323,
+  "display": "강남역, 강남대로, 역삼1동, 강남구, 서울특별시, 06241, 대한민국"
+ },
+ {
+  "id": "coex",
+  "ko": "코엑스",
+  "en": "COEX",
+  "city": "SEOUL",
+  "cat": "shop",
+  "lat": 37.5118733,
+  "lon": 127.0591105,
+  "display": "코엑스, 영동대로, 삼성동, 삼성1동, 강남구, 서울특별시, 06164, 대한민국"
+ },
+ {
+  "id": "seongsu",
+  "ko": "성수동",
+  "en": "Seongsu-dong",
+  "city": "SEOUL",
+  "cat": "food",
+  "lat": null,
+  "lon": null
+ },
+ {
+  "id": "gwangjang",
+  "ko": "광장시장",
+  "en": "Gwangjang Market",
+  "city": "SEOUL",
+  "cat": "food",
+  "lat": 37.570189,
+  "lon": 126.9994995,
+  "display": "광장시장, 창경궁로12길, 예지동, 종로1·2·3·4가동, 종로구, 서울특별시, 03195, 대한민국"
+ },
+ {
+  "id": "bukchon",
+  "ko": "북촌한옥마을",
+  "en": "Bukchon Hanok Village",
+  "city": "SEOUL",
+  "cat": "landmark",
+  "lat": 37.5823919,
+  "lon": 126.9858648,
+  "display": "북촌한옥마을, 북촌로12길, 가회동, 종로구, 서울특별시, 03056, 대한민국"
+ },
+ {
+  "id": "cheonggyecheon",
+  "ko": "청계천",
+  "en": "Cheonggyecheon Stream",
+  "city": "SEOUL",
+  "cat": "nature",
+  "lat": 37.5722871,
+  "lon": 127.0367285,
+  "display": "청계천, 동대문구, 서울특별시, 대한민국"
+ },
+ {
+  "id": "namsan",
+  "ko": "남산공원",
+  "en": "Namsan Park",
+  "city": "SEOUL",
+  "cat": "nature",
+  "lat": 37.5504617,
+  "lon": 126.9916008,
+  "display": "남산공원, 중구, 서울특별시, 04340, 대한민국"
+ },
+ {
+  "id": "itaewon",
+  "ko": "이태원",
+  "en": "Itaewon",
+  "city": "SEOUL",
+  "cat": "food",
+  "lat": 37.5345026,
+  "lon": 126.9943705,
+  "display": "이태원, 이태원로, 이태원, 이태원1동, 용산구, 서울특별시, 04406, 대한민국"
+ },
+ {
+  "id": "jamsil-ballpark",
+  "ko": "잠실야구장",
+  "en": "Jamsil Baseball Stadium",
+  "city": "SEOUL",
+  "cat": "play",
+  "lat": 37.5121831,
+  "lon": 127.0726803,
+  "display": "잠실야구장, 탄천동로, 잠실2동, 송파구, 서울특별시, 05500, 대한민국"
+ },
+ {
+  "id": "lotteworld",
+  "ko": "롯데월드 어드벤처",
+  "en": "Lotte World Adventure",
+  "city": "SEOUL",
+  "cat": "play",
+  "lat": 37.5110774,
+  "lon": 127.0981905,
+  "display": "롯데월드 어드벤처, 잠실로, 잠실3동, 송파구, 서울특별시, 05554, 대한민국"
+ },
+ {
+  "id": "seoulstation",
+  "ko": "서울역",
+  "en": "Seoul Station",
+  "city": "SEOUL",
+  "cat": "transit",
+  "lat": 37.5538871,
+  "lon": 126.9698806,
+  "display": "서울역, 378, 청파로, 서계동, 남영동, 용산구, 서울특별시, 04301, 대한민국"
+ },
+ {
+  "id": "insadong",
+  "ko": "인사동",
+  "en": "Insadong",
+  "city": "SEOUL",
+  "cat": "shop",
+  "lat": 37.5716543,
+  "lon": 126.9864242,
+  "display": "인사동, 종로1·2·3·4가동, 종로구, 서울특별시, 03164, 대한민국"
+ },
+ {
+  "id": "ddp",
+  "ko": "동대문디자인플라자",
+  "en": "Dongdaemun Design Plaza",
+  "city": "SEOUL",
+  "cat": "landmark",
+  "lat": 37.5670686,
+  "lon": 127.009899,
+  "display": "동대문디자인플라자, 281, 을지로, 동대문패션타운, 을지로7가, 광희동, 중구, 서울특별시, 04566, 대한민국"
+ },
+ {
+  "id": "hannam",
+  "ko": "한남동",
+  "en": "Hannam-dong",
+  "city": "SEOUL",
+  "cat": "food",
+  "lat": 37.53822,
+  "lon": 127.0074,
+  "display": "한남동, 용산구, 서울특별시, 대한민국"
+ },
+ {
+  "id": "nodeul",
+  "ko": "노들섬",
+  "en": "Nodeul Island",
+  "city": "SEOUL",
+  "cat": "nature",
+  "lat": 37.5175598,
+  "lon": 126.9585668,
+  "display": "노들섬, 이촌2동, 용산구, 서울특별시, 대한민국"
+ },
+ {
+  "id": "suwonstation",
+  "ko": "수원역",
+  "en": "Suwon Station",
+  "city": "SUWON",
+  "cat": "transit",
+  "lat": 37.2655058,
+  "lon": 127.000215,
+  "display": "수원역, 924, 덕영대로, 매산로1가, 팔달구, 수원시, 경기도, 16622, 대한민국"
+ },
+ {
+  "id": "hwaseong-haenggung",
+  "ko": "화성행궁",
+  "en": "Hwaseong Haenggung",
+  "city": "SUWON",
+  "cat": "landmark",
+  "lat": 37.2821998,
+  "lon": 127.0143835,
+  "display": "화성행궁, 신풍로23번길, 행리단길, 신풍동, 팔달구, 수원시, 경기도, 16251, 대한민국"
+ },
+ {
+  "id": "suwon-hwaseong",
+  "ko": "수원화성",
+  "en": "Suwon Hwaseong Fortress",
+  "city": "SUWON",
+  "cat": "landmark",
+  "lat": 37.2867876,
+  "lon": 127.0114366,
+  "display": "수원화성, 화서문로17번길, 행리단길, 장안동, 팔달구, 수원시, 경기도, 16272, 대한민국"
+ },
+ {
+  "id": "starfield-suwon",
+  "ko": "스타필드 수원",
+  "en": "Starfield Suwon",
+  "city": "SUWON",
+  "cat": "shop",
+  "lat": 37.2874448,
+  "lon": 126.9915752,
+  "display": "스타필드 수원, 장안구, 수원시, 경기도, 16318, 대한민국"
+ },
+ {
+  "id": "gwanggyo-lake",
+  "ko": "광교호수공원",
+  "en": "Gwanggyo Lake Park",
+  "city": "SUWON",
+  "cat": "nature",
+  "lat": 37.2833823,
+  "lon": 127.0664811,
+  "display": "광교호수공원, 102, 영통구, 수원시, 경기도, 16514, 대한민국"
+ },
+ {
+  "id": "suwon-chicken",
+  "ko": "수원 통닭거리",
+  "en": "Suwon Chicken Street",
+  "city": "SUWON",
+  "cat": "food",
+  "lat": null,
+  "lon": null
+ },
+ {
+  "id": "haeundae",
+  "ko": "해운대해수욕장",
+  "en": "Haeundae Beach",
+  "city": "BUSAN",
+  "cat": "nature",
+  "lat": 35.1591818,
+  "lon": 129.1590295,
+  "display": "해운대해수욕장, 해운대해변로, 우동, 우1동, 해운대구, 부산광역시, 48093, 대한민국"
+ },
+ {
+  "id": "gwangalli",
+  "ko": "광안리해수욕장",
+  "en": "Gwangalli Beach",
+  "city": "BUSAN",
+  "cat": "nature",
+  "lat": 35.1508879,
+  "lon": 129.1167806,
+  "display": "광안리해수욕장, 광안2동, 수영구, 부산광역시, 대한민국"
+ },
+ {
+  "id": "gamcheon",
+  "ko": "감천문화마을",
+  "en": "Gamcheon Culture Village",
+  "city": "BUSAN",
+  "cat": "landmark",
+  "lat": 35.0963371,
+  "lon": 129.0087897,
+  "display": "감천문화마을, 옥천로75번길, 감천2동, 사하구, 부산광역시, 49365, 대한민국"
+ },
+ {
+  "id": "jagalchi",
+  "ko": "자갈치시장",
+  "en": "Jagalchi Market",
+  "city": "BUSAN",
+  "cat": "food",
+  "lat": 35.095744,
+  "lon": 129.0251226,
+  "display": "자갈치시장, 충무동, 서구, 부산광역시, 대한민국"
+ },
+ {
+  "id": "yonggungsa",
+  "ko": "해동용궁사",
+  "en": "Haedong Yonggungsa",
+  "city": "BUSAN",
+  "cat": "landmark",
+  "lat": 35.1884335,
+  "lon": 129.2229764,
+  "display": "해동용궁사, 용궁길, 기장읍, 기장군, 부산광역시, 46084, 대한민국"
+ },
+ {
+  "id": "busanstation",
+  "ko": "부산역",
+  "en": "Busan Station",
+  "city": "BUSAN",
+  "cat": "transit",
+  "lat": 35.1155532,
+  "lon": 129.0425868,
+  "display": "부산, 1187-21, 중앙대로214번길, 초량동, 초량3동, 동구, 부산광역시, 48760, 대한민국"
+ },
+ {
+  "id": "huinnyeoul",
+  "ko": "흰여울문화마을",
+  "en": "Huinnyeoul Culture Village",
+  "city": "BUSAN",
+  "cat": "landmark",
+  "lat": 35.0773961,
+  "lon": 129.0456513,
+  "display": "흰여울문화마을, 갈맷길, 영선동4가, 영선2동, 영도구, 부산광역시, 49078, 대한민국"
+ },
+ {
+  "id": "seomyeon",
+  "ko": "서면",
+  "en": "Seomyeon",
+  "city": "BUSAN",
+  "cat": "shop",
+  "lat": 35.1577739,
+  "lon": 129.0592588,
+  "display": "서면, 서전로, 부전1동, 부산진구, 부산광역시, 47291, 대한민국"
+ },
+ {
+  "id": "seongsan",
+  "ko": "성산일출봉",
+  "en": "Seongsan Ilchulbong",
+  "city": "JEJU",
+  "cat": "nature",
+  "lat": 33.4588891,
+  "lon": 126.9408178,
+  "display": "성산일출봉, 284-12, 서귀포시, 제주특별자치도, 63643, 대한민국"
+ },
+ {
+  "id": "hallasan",
+  "ko": "한라산",
+  "en": "Hallasan",
+  "city": "JEJU",
+  "cat": "nature",
+  "lat": 33.361431,
+  "lon": 126.529419,
+  "display": "한라산, 서귀포시, 제주특별자치도, 63077, 대한민국"
+ },
+ {
+  "id": "aewol",
+  "ko": "애월 해안도로",
+  "en": "Aewol Coastal Road",
+  "city": "JEJU",
+  "cat": "nature",
+  "lat": 33.45079,
+  "lon": 126.3752,
+  "display": "애월읍, 제주시, 제주특별자치도, 대한민국"
+ },
+ {
+  "id": "jungmun",
+  "ko": "중문관광단지",
+  "en": "Jungmun Resort",
+  "city": "JEJU",
+  "cat": "play",
+  "lat": 33.252201,
+  "lon": 126.412709,
+  "display": "중문관광단지, 올레길 8코스(월평-대평 올레), 중문동, 서귀포시, 제주특별자치도, 63546, 대한민국"
+ },
+ {
+  "id": "jejuairport",
+  "ko": "제주공항",
+  "en": "Jeju Airport",
+  "city": "JEJU",
+  "cat": "transit",
+  "lat": 33.5070711,
+  "lon": 126.4916441,
+  "display": "제주국제공항, 2, 공항로, 용담이동, 용담2동, 제주시, 제주특별자치도, 63115, 대한민국"
+ },
+ {
+  "id": "udo",
+  "ko": "우도",
+  "en": "Udo Island",
+  "city": "JEJU",
+  "cat": "nature",
+  "lat": 33.5072572,
+  "lon": 126.9550015,
+  "display": "우도, 우도면, 제주시, 제주특별자치도, 63365, 대한민국"
+ },
+ {
+  "id": "hyeopjae",
+  "ko": "협재해변",
+  "en": "Hyeopjae Beach",
+  "city": "JEJU",
+  "cat": "nature",
+  "lat": 33.394233,
+  "lon": 126.240817,
+  "display": "협재해수욕장, 협재로, 협재리, 한림읍, 제주시, 제주특별자치도, 63014, 대한민국"
+ },
+ {
+  "id": "songdo",
+  "ko": "송도 센트럴파크",
+  "en": "Songdo Central Park",
+  "city": "INCHEON",
+  "cat": "nature",
+  "lat": 37.3932746,
+  "lon": 126.6395623,
+  "display": "송도 센트럴파크, 송도2동, 연수구, 인천광역시, 대한민국"
+ },
+ {
+  "id": "incheonairport",
+  "ko": "인천국제공항",
+  "en": "Incheon Airport",
+  "city": "INCHEON",
+  "cat": "transit",
+  "lat": 37.4634593,
+  "lon": 126.4417093,
+  "display": "인천국제공항, 272, 공항대로, 운서동, 영종구, 인천광역시, 22382, 대한민국"
+ },
+ {
+  "id": "chinatown",
+  "ko": "인천 차이나타운",
+  "en": "Incheon Chinatown",
+  "city": "INCHEON",
+  "cat": "food",
+  "lat": 37.4772562,
+  "lon": 126.6191855,
+  "display": "차이나타운로, 인천차이나타운, 북성동2가, 북성동, 제물포구, 인천광역시, 22312, 대한민국"
+ },
+ {
+  "id": "wolmido",
+  "ko": "월미도",
+  "en": "Wolmido",
+  "city": "INCHEON",
+  "cat": "play",
+  "lat": 37.4729697,
+  "lon": 126.6028277,
+  "display": "월미도, 인천광역시, 22301, 대한민국"
+ },
+ {
+  "id": "eurwangni",
+  "ko": "을왕리해수욕장",
+  "en": "Eurwangni Beach",
+  "city": "INCHEON",
+  "cat": "nature",
+  "lat": 37.4469238,
+  "lon": 126.3723626,
+  "display": "을왕리해수욕장(Eulwangri Beach), 용유동, 영종구, 인천광역시, 대한민국"
+ },
+ {
+  "id": "bulguksa",
+  "ko": "불국사",
+  "en": "Bulguksa",
+  "city": "GYEONGJU",
+  "cat": "landmark",
+  "lat": 35.7889948,
+  "lon": 129.3308902,
+  "display": "불국사, 385, 불국로, 진현동, 불국동, 경주시, 경상북도, 38127, 대한민국"
+ },
+ {
+  "id": "seokguram",
+  "ko": "석굴암",
+  "en": "Seokguram",
+  "city": "GYEONGJU",
+  "cat": "landmark",
+  "lat": 35.7948033,
+  "lon": 129.3491954,
+  "display": "석굴암, 비법정탐방로, 불국동, 경주시, 경상북도, 38127, 대한민국"
+ },
+ {
+  "id": "hwangnidan",
+  "ko": "황리단길",
+  "en": "Hwangnidan-gil",
+  "city": "GYEONGJU",
+  "cat": "food",
+  "lat": 35.8388987,
+  "lon": 129.2098001,
+  "display": "황리단길, 포석로1095번길, 사정동, 황남동, 경주시, 경상북도, 38158, 대한민국"
+ },
+ {
+  "id": "cheomseongdae",
+  "ko": "첨성대",
+  "en": "Cheomseongdae",
+  "city": "GYEONGJU",
+  "cat": "landmark",
+  "lat": 35.0705594,
+  "lon": 129.0579474,
+  "display": "첨성대, 절영로, 동삼동, 동삼1동, 영도구, 부산광역시, 49078, 대한민국"
+ },
+ {
+  "id": "donggung",
+  "ko": "동궁과 월지",
+  "en": "Donggung Palace and Wolji",
+  "city": "GYEONGJU",
+  "cat": "landmark",
+  "lat": 35.8347003,
+  "lon": 129.2264375,
+  "display": "경주 동궁과 월지, 월성동, 경주시, 경상북도, 대한민국"
+ },
+ {
+  "id": "gyeongpo",
+  "ko": "경포해변",
+  "en": "Gyeongpo Beach",
+  "city": "GANGNEUNG",
+  "cat": "nature",
+  "lat": 37.804475,
+  "lon": 128.905296,
+  "display": "경포해변, 해안로, 경포동, 강릉시, 강원특별자치도, 25460, 대한민국"
+ },
+ {
+  "id": "anmok",
+  "ko": "안목해변",
+  "en": "Anmok Beach",
+  "city": "GANGNEUNG",
+  "cat": "food",
+  "lat": 37.773569,
+  "lon": 128.945388,
+  "display": "안목해변, 창해로, 송정동, 강릉시, 강원특별자치도, 25556, 대한민국"
+ },
+ {
+  "id": "ojukheon",
+  "ko": "오죽헌",
+  "en": "Ojukheon",
+  "city": "GANGNEUNG",
+  "cat": "landmark",
+  "lat": 37.7785596,
+  "lon": 128.8777766,
+  "display": "오죽헌, 24, 율곡로3139번길, 지변동, 경포동, 강릉시, 강원특별자치도, 25465, 대한민국"
+ },
+ {
+  "id": "sungsimdang",
+  "ko": "성심당",
+  "en": "Sungsimdang",
+  "city": "DAEJEON",
+  "cat": "food",
+  "lat": 36.3277303,
+  "lon": 127.4272865,
+  "display": "성심당, 15, 대종로480번길, 은행동, 은행선화동, 중구, 대전광역시, 34921, 대한민국"
+ },
+ {
+  "id": "expo-bridge",
+  "ko": "엑스포다리",
+  "en": "Expo Bridge",
+  "city": "DAEJEON",
+  "cat": "landmark",
+  "lat": 36.3726126,
+  "lon": 127.3880435,
+  "display": "엑스포다리, 만년동, 신성동, 서구, 대전광역시, 34125, 대한민국"
+ },
+ {
+  "id": "oworld",
+  "ko": "대전 오월드",
+  "en": "Daejeon O-World",
+  "city": "DAEJEON",
+  "cat": "play",
+  "lat": 36.2899392,
+  "lon": 127.3955241,
+  "display": "오월드, 사정공원로, 사정동, 산성동, 중구, 대전광역시, 34989, 대한민국"
+ },
+ {
+  "id": "jeonju-hanok",
+  "ko": "전주 한옥마을",
+  "en": "Jeonju Hanok Village",
+  "city": "JEONJU",
+  "cat": "landmark",
+  "lat": 35.8188883,
+  "lon": 127.1537889,
+  "display": "전주한옥마을 제1주차장, 한지길, 풍남동2가, 완산구, 전주시, 전북특별자치도, 55042, 대한민국"
+ },
+ {
+  "id": "nambu-market",
+  "ko": "전주 남부시장",
+  "en": "Jeonju Nambu Market",
+  "city": "JEONJU",
+  "cat": "food",
+  "lat": null,
+  "lon": null
+ },
+ {
+  "id": "gyeonggijeon",
+  "ko": "경기전",
+  "en": "Gyeonggijeon",
+  "city": "JEONJU",
+  "cat": "landmark",
+  "lat": 35.8156565,
+  "lon": 127.1497961,
+  "display": "경기전, 어진길, 경원동2가, 완산구, 전주시, 전북특별자치도, 55039, 대한민국"
+ },
+ {
+  "id": "seomun",
+  "ko": "서문시장",
+  "en": "Seomun Market",
+  "city": "DAEGU",
+  "cat": "food",
+  "lat": 35.86943,
+  "lon": 128.5807059,
+  "display": "서문시장, 달성로, 대신동, 중구, 대구광역시, 41926, 대한민국"
+ },
+ {
+  "id": "palgongsan",
+  "ko": "팔공산",
+  "en": "Palgongsan",
+  "city": "DAEGU",
+  "cat": "nature",
+  "lat": 35.62063,
+  "lon": 127.4656067,
+  "display": "팔공산, 용계리, 장수군, 전북특별자치도, 55631, 대한민국"
+ },
+ {
+  "id": "mudeungsan",
+  "ko": "무등산",
+  "en": "Mudeungsan",
+  "city": "GWANGJU",
+  "cat": "nature",
+  "lat": 35.16091,
+  "lon": 128.50781,
+  "display": "무등산, 창원시, 경상남도, 51790, 대한민국"
+ },
+ {
+  "id": "acc",
+  "ko": "국립아시아문화전당",
+  "en": "Asia Culture Center",
+  "city": "GWANGJU",
+  "cat": "landmark",
+  "lat": 35.1472744,
+  "lon": 126.9208083,
+  "display": "국립아시아문화전당, 38, 문화전당로, 광산동, 서남동, 동구, 광주, 전남광주통합특별시, 61485, 대한민국"
+ },
+ {
+  "id": "namiseom",
+  "ko": "남이섬",
+  "en": "Nami Island",
+  "city": "CHUNCHEON",
+  "cat": "nature",
+  "lat": 37.7917285,
+  "lon": 127.525144,
+  "display": "남이섬, 남산면, 춘천시, 강원특별자치도, 24464, 대한민국"
+ },
+ {
+  "id": "dakgalbi",
+  "ko": "춘천 닭갈비 골목",
+  "en": "Chuncheon Dakgalbi Alley",
+  "city": "CHUNCHEON",
+  "cat": "food",
+  "lat": null,
+  "lon": null
+ }
+]

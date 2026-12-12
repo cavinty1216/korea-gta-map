@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="gta6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1324">
+<title>KOREA GTA MAP — 대한민국 인터랙티브 지도</title>
+<meta name="description" content="대한민국 전체를 GTA 스타일 인터랙티브 지도로. GTA 5 / GTA 6 모드, 66개 스팟, 웨이포인트 경로, 전국 검색, 여행 가이드.">
+<script>
+window.__kgmErrors = [];
+addEventListener('error', function (e) {
+  try {
+    if (e.message) window.__kgmErrors.push(e.message + ' @' + (e.filename || '').split('/').pop() + ':' + (e.lineno || ''));
+    else if (e.target && (e.target.src || e.target.href)) window.__kgmErrors.push('resource: ' + (e.target.src || e.target.href));
+  } catch (x) {}
+}, true);
+addEventListener('unhandledrejection', function (e) {
+  try { window.__kgmErrors.push('promise: ' + ((e.reason && e.reason.message) || e.reason)); } catch (x) {}
+});
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1324'/%3E%3Cpath d='M50 16l7 21 21 7-21 7-7 21-7-21-21-7 21-7z' fill='%23ff2e93'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-theme="gta6">
+<div id="map" aria-label="대한민국 지도"></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="scanlines" aria-hidden="true"></div>
+
+<!-- ================= TOP HUD ================= -->
+<header id="topbar">
+  <div class="hud-cluster clock-cluster" title="한국 표준시 (KST) 실시간">
+    <span class="dot"></span>
+    <div>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="clock-sub"><span id="clockDate">SAT 12.12</span> · KST</div>
+    </div>
+  </div>
+
+  <label class="hud-cluster city-cluster">
+    <span class="cap">CITY</span>
+    <select id="citySelect" aria-label="도시 빠른 이동"></select>
+  </label>
+
+  <nav class="hud-tabs" role="tablist" aria-label="모드">
+    <button class="tab is-active" data-tab="map" role="tab" aria-selected="true">MAP</button>
+    <button class="tab" data-tab="search" role="tab" aria-selected="false">SEARCH</button>
+    <button class="tab" data-tab="guide" role="tab" aria-selected="false">GUIDE</button>
+  </nav>
+
+  <div class="hud-right">
+    <div class="mode-switch" role="group" aria-label="GTA 모드 전환">
+      <button class="mode is-active" data-mode="gta6" title="GTA 6 모드 — Vice Pastel">GTA 6</button>
+      <button class="mode" data-mode="gta5" title="GTA 5 모드 — Los Santos Classic">GTA 5</button>
+    </div>
+    <button class="icon-btn" id="btnView" title="2D / 3D 보기 전환 (T)" aria-label="2D 3D 전환">
+      <span class="ico" id="viewIco">3D</span>
+    </button>
+    <button class="icon-btn is-on" id="btnSound" title="효과음 켜기 / 끄기 (M)" aria-label="효과음 토글">
+      <span class="ico" id="soundIco">♪</span>
+    </button>
+    <button class="icon-btn" id="btnNorth" title="북쪽 정렬 (N)" aria-label="북쪽 정렬">
+      <span class="ico">N</span>
+    </button>
+  </div>
+</header>
+
+<div id="sector" aria-live="off"><span id="sectorName">KOREA</span><span class="sep">·</span><span id="sectorZoom">z6.5</span></div>
+
+<!-- ================= LEFT TOOLBAR ================= -->
+<aside id="toolbar" aria-label="필터 · 도구">
+  <button class="tool is-active" data-cat="all" title="전체 스팟"><span>◉</span></button>
+  <button class="tool" data-cat="landmark" title="랜드마크"><span>🏛</span></button>
+  <button class="tool" data-cat="food" title="맛집 / 카페"><span>🍜</span></button>
+  <button class="tool" data-cat="play" title="놀이 / 아케이드"><span>🎡</span></button>
+  <button class="tool" data-cat="nature" title="자연 / 공원"><span>🌲</span></button>
+  <button class="tool" data-cat="shop" title="쇼핑"><span>🛍</span></button>
+  <button class="tool" data-cat="transit" title="교통"><span>🚉</span></button>
+  <button class="tool" data-cat="fav" title="즐겨찾기"><span>★</span></button>
+  <span class="tool-div"></span>
+  <button class="tool" id="btnWayMode" title="웨이포인트 모드 — 지도 클릭으로 찍기"><span>📍</span></button>
+  <button class="tool" id="btnZoomIn" title="확대"><span>+</span></button>
+  <button class="tool" id="btnZoomOut" title="축소"><span>−</span></button>
+</aside>
+
+<!-- ================= MINIMAP ================= -->
+<div id="miniWrap" title="레이더 — 클릭하면 그 위치로 이동">
+  <div id="minimap"></div>
+  <div class="mini-label">RADAR</div>
+  <div class="mini-cross" aria-hidden="true"></div>
+</div>
+
+<!-- ================= KEY HUD ================= -->
+<div id="keyhud" aria-label="조작">
+  <button class="key" id="btnRecenter"><i>R</i><b>RECENTER</b></button>
+  <button class="key" id="btn3dKey"><i>T</i><b>2D/3D VIEW</b></button>
+  <button class="key" id="btnRotate"><i>Q</i><b>ROTATE</b></button>
+  <button class="key" id="btnFaceNorth"><i>N</i><b>FACE NORTH</b></button>
+  <button class="key" id="btnClearWp"><i>X</i><b>CLEAR WAYPOINT</b></button>
+  <button class="key" id="btnGuideKey"><i>G</i><b>GUIDE</b></button>
+</div>
+
+<!-- ================= INFO CARD ================= -->
+<section id="infocard" class="hidden" aria-live="polite">
+  <button class="card-x" id="infoClose" aria-label="닫기">✕</button>
+  <div class="info-meta"><span class="chip" id="infoCat">LANDMARK</span><span class="city" id="infoCity">SEOUL</span></div>
+  <h2 id="infoTitle">경복궁</h2>
+  <p class="en" id="infoEn">Gyeongbokgung Palace</p>
+  <p class="desc" id="infoDesc"></p>
+  <div class="coords" id="infoCoords"></div>
+  <div class="info-actions">
+    <button class="btn primary" id="btnWaypoint">SET WAYPOINT</button>
+    <button class="btn" id="btnFav">★ 즐겨찾기</button>
+    <button class="btn ghost" id="btnKakao">카카오맵 열기</button>
+  </div>
+</section>
+
+<!-- ================= ROUTE CARD ================= -->
+<section id="routecard" class="hidden">
+  <div class="rc-top"><span class="rc-badge">WAYPOINT</span><button class="card-x sm" id="rcClear" aria-label="웨이포인트 해제">✕</button></div>
+  <div class="rc-route"><span id="rcFrom">출발</span><span class="arrow">→</span><span id="rcTo">도착</span></div>
+  <div class="rc-stats"><strong id="rcDist">0 km</strong><span id="rcEta"></span></div>
+  <div class="rc-note" id="rcNote">직선 거리 기준</div>
+</section>
+
+<!-- ================= PANEL (SEARCH / GUIDE) ================= -->
+<section id="panel" class="hidden">
+  <button class="panel-x" id="panelClose" aria-label="닫기">✕</button>
+
+  <div class="panel-body hidden" id="searchPanel">
+    <h3 class="panel-title">SEARCH <span>대한민국 전역</span></h3>
+    <div class="search-box">
+      <span class="mag">⌕</span>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="스팟 · 동네 · 역 · 지명 검색" aria-label="전국 검색">
+      <button id="searchReset" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="search-hint" id="searchHint">예: 수원역, 성수동, 해운대, 광안리, 경주 황리단길</div>
+    <div class="results" id="localResults"></div>
+    <div class="results-sep hidden" id="netSep"><span>전국 검색 (OpenStreetMap)</span></div>
+    <div class="results" id="netResults"></div>
+  </div>
+
+  <div class="panel-body hidden" id="guidePanel">
+    <h3 class="panel-title">GUIDE <span>추천 코스</span></h3>
+    <div id="guideCards"></div>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="attrib">© OpenStreetMap contributors · OpenFreeMap · MapLibre GL &nbsp;|&nbsp; 스팟 정보는 참고용</div>
+
+<div id="loader">
+  <div class="ld-inner">
+    <div class="ld-logo">KOREA<span>GTA MAP</span></div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-status" id="ldStatus">LOADING TILE ENGINE…</div>
+    <button class="ld-retry hidden" id="ldRetry">다시 시도</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="spots.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
