@@ -624,7 +624,7 @@ body[data-zoom-band="far"] .pin.is-active { background: var(--pin-c, #ffd166); b
 .layers-btn .lb-ico { font-size: 14px; line-height: 1; color: var(--accent-2); }
 .layers-btn .lb-txt { font-size: 9.5px; letter-spacing: .16em; }
 .layers-btn.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.layers-btn.is-on .lb-ico { color: #fff; }
+.layers-btn.is-on .lb-ico { color: #170312; }
 body[data-theme="gta5"] .layers-btn.is-on { background: #facc15; color: #000; border-color: #facc15; }
 body[data-theme="gta5"] .layers-btn.is-on .lb-ico { color: #000; }
 
