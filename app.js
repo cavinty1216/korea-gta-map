@@ -227,6 +227,33 @@ function zoomTint(far, near) {
   return ['interpolate', ['linear'], ['zoom'], 5, far, 10, near];
 }
 
+
+function mercY(lat) { return Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)); }
+
+function zoomForBounds(bounds, pad) {
+  const [[w, s], [e, n]] = bounds;
+  const availW = Math.max(140, innerWidth - pad.left - pad.right);
+  const availH = Math.max(140, innerHeight - pad.top - pad.bottom);
+  const spanLng = Math.max(e - w, 0.02);
+  const spanY = Math.max(mercY(n) - mercY(s), 0.0005) * 180 / Math.PI;
+  const zx = Math.log2((360 * availW) / (spanLng * 512));
+  const zy = Math.log2((360 * availH) / (spanY * 512));
+  return Math.min(zx, zy);
+}
+
+function flyToPoints(points, opts = {}) {
+  if (!map || !points.length) return;
+  const lngs = points.map(p => p[0]), lats = points.map(p => p[1]);
+  const bounds = [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
+  const pad = opts.padding || mapPadding();
+  const zoom = clamp(zoomForBounds(bounds, pad), 4.8, opts.maxZoom || 13.6);
+  const center = [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2];
+  map.flyTo({
+    center, zoom, pitch: 0, bearing: 0,
+    duration: reduceMotion ? 0 : (opts.duration || 1200), essential: true,
+  });
+}
+
 function theme3dOpacity(t) { return t.bg === '#1e2124' ? 0.92 : 0.9; }
 
 function paintForLayer(id, type, t) {
@@ -674,13 +701,7 @@ function setWaypoint(dest) {
   $('#routecard').classList.remove('hidden');
   state.routeFrom = from;
 
-  map.fitBounds([from.lngLat, dest.lngLat], {
-    padding: mapPadding(),
-    duration: reduceMotion ? 0 : 1200,
-    maxZoom: 13.6,
-    pitch: 0,
-    bearing: 0,
-  });
+  flyToPoints([from.lngLat, dest.lngLat], { maxZoom: 13.6, duration: 1200 });
   blip(560, 0.09, 'square', 0.03);
   toast(`${from.name} → ${dest.name} · ${fmtKm(km)}`);
 }
@@ -733,15 +754,7 @@ function setCourse(guide) {
     el.style.zIndex = idx >= 0 ? 4 : '';
   }
 
-  const bounds = pts.reduce((b, p) => b.extend([p.lon, p.lat]),
-    new maplibregl.LngLatBounds([pts[0].lon, pts[0].lat], [pts[0].lon, pts[0].lat]));
-  map.fitBounds(bounds, {
-    padding: mapPadding(),
-    duration: reduceMotion ? 0 : 1400,
-    maxZoom: 14,
-    pitch: 0,
-    bearing: 0,
-  });
+  flyToPoints(pts.map(p => [p.lon, p.lat]), { maxZoom: 14, duration: 1400 });
 
   $$('.guide-card').forEach(c => c.classList.toggle('is-active', c.dataset.guide === guide.id));
   toast(`코스 로드 — ${guide.title} (${pts.length} 스팟)`);
@@ -1026,8 +1039,10 @@ function faceNorth() {
 
 function recenter() {
   if (!map) return;
-  map.fitBounds(HOME_BOUNDS, {
-    padding: homePadding(), pitch: 0, bearing: 0,
+  map.flyTo({
+    center: [127.78, 35.95],
+    zoom: Math.min(zoomForBounds(HOME_BOUNDS, homePadding()), 8.4),
+    pitch: 0, bearing: 0,
     duration: reduceMotion ? 0 : 1400, essential: true,
   });
   closeCard();
