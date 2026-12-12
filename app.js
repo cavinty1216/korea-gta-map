@@ -147,7 +147,7 @@ const state = {
   favs: new Set(),
   cat: 'all',
   waypointMode: false,
-  is3d: localStorage.getItem(LS.view) !== '2d',
+  is3d: localStorage.getItem(LS.view) === '3d',
   selected: null,
   suppressClickUntil: 0,
   waypoint: null,
@@ -667,7 +667,9 @@ async function boot() {
     initMinimap();
     applyThemeToMap(map, state.theme);
     applyLayerState();
-    if (!state.is3d) map.setPitch(0);
+    map.setPitch(state.is3d ? 48 : 0);
+    $('#viewIco').textContent = state.is3d ? '3D' : '2D';
+    $('#btnView').classList.toggle('is-on', state.is3d);
     syncSector();
     onZoomForLabels();
     setTimeout(() => { syncSector(); onZoomForLabels(); syncMinimap(true); }, 600);
@@ -1436,6 +1438,7 @@ function bindUi() {
   $('#soundIco').textContent = state.sound ? '♪' : '✕';
   $('#btnSound').classList.toggle('is-on', state.sound);
   $('#viewIco').textContent = state.is3d ? '3D' : '2D';
+  $('#btnView').classList.toggle('is-on', state.is3d);
 
   // unlock audio on first gesture
   const unlock = () => { blip(600, 0.001, 'sine', 0.0001); window.removeEventListener('pointerdown', unlock); };
