@@ -170,6 +170,11 @@ function etaText(km) {
   return `자동차 약 ${drive}`;
 }
 
+function inKorea(lonLat) {
+  return !!lonLat && lonLat[0] > KOREA_BOUNDS[0][0] && lonLat[0] < KOREA_BOUNDS[1][0]
+    && lonLat[1] > KOREA_BOUNDS[0][1] && lonLat[1] < KOREA_BOUNDS[1][1];
+}
+
 function nearestCity(lonLat) {
   let best = null, bestD = Infinity;
   for (const key of CITY_ORDER) {
@@ -525,7 +530,7 @@ function selectSpot(spot, opts = {}) {
   if (map) {
     const c = map.getCenter();
     const distToSpot = haversine([c.lng, c.lat], [spot.lon, spot.lat]);
-    if (distToSpot > 3) {
+    if (distToSpot > 3 && inKorea([c.lng, c.lat])) {
       const nc = nearestCity([c.lng, c.lat]);
       state.origin = {
         lngLat: [c.lng, c.lat],
@@ -599,24 +604,24 @@ function setSelRing(lonLat) {
 }
 
 /* ---------------------------------------------------------------- waypoint & route */
-function setWaypoint(dest) {
-  if (!map) return;
-  const from = state.origin && state.origin.lngLat ? state.origin : (() => {
-    const c = map.getCenter();
-    const nc = nearestCity([c.lng, c.lat]);
-    return { lngLat: [c.lng, c.lat], name: nc && nc.dist < 40 ? `${nc.key} CENTER` : 'MAP CENTER' };
-  })();
-
-  state.waypoint = { lngLat: dest.lngLat, name: dest.name, spotId: dest.spotId || null };
-  const originName = from.name;
-  if (from !== state.origin && haversine(from.lngLat, dest.lngLat) < 0.4) {
-    // origin is basically the destination; pull back to the nearest city center
-    const nc = nearestCity(dest.lngLat);
-    if (nc) {
-      from.lngLat = nc.center;
-      from.name = `${nc.key} CENTER`;
+function resolveOrigin(dest) {
+  const cand = state.origin;
+  if (cand && cand.lngLat && inKorea(cand.lngLat)) {
+    const d = haversine(cand.lngLat, dest.lngLat);
+    const nc = nearestCity(cand.lngLat);
+    if (d > 0.8 && d < 140 && nc && nc.dist < 22) {
+      return { lngLat: cand.lngLat, name: `${nc.key} CENTER` };
     }
   }
+  const nc = nearestCity(dest.lngLat);
+  if (nc) return { lngLat: nc.center.slice(), name: `${nc.key} CENTER` };
+  return { lngLat: dest.lngLat, name: 'MAP CENTER' };
+}
+
+function setWaypoint(dest) {
+  if (!map) return;
+  const from = resolveOrigin(dest);
+  state.waypoint = { lngLat: dest.lngLat, name: dest.name, spotId: dest.spotId || null };
 
   const km = haversine(from.lngLat, dest.lngLat);
   const feature = {
@@ -640,9 +645,9 @@ function setWaypoint(dest) {
   map.fitBounds([from.lngLat, dest.lngLat], {
     padding: mapPadding(),
     duration: reduceMotion ? 0 : 1200,
-    maxZoom: 14,
-    pitch: state.is3d ? 45 : 0,
-    bearing: map.getBearing(),
+    maxZoom: 13.6,
+    pitch: 0,
+    bearing: 0,
   });
   blip(560, 0.09, 'square', 0.03);
   toast(`${from.name} → ${dest.name} · ${fmtKm(km)}`);
@@ -700,8 +705,9 @@ function setCourse(guide) {
   map.fitBounds(bounds, {
     padding: mapPadding(),
     duration: reduceMotion ? 0 : 1400,
-    maxZoom: 12.5,
-    pitch: state.is3d ? 50 : 0,
+    maxZoom: 12.2,
+    pitch: 0,
+    bearing: 0,
   });
 
   $$('.guide-card').forEach(c => c.classList.toggle('is-active', c.dataset.guide === guide.id));
