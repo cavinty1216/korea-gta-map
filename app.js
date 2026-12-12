@@ -74,6 +74,7 @@ const THEMES = {
     aero: '#e8ddcb', aeroLine: '#d6c6ae',
     roadCasing: '#efe3d0', motorCasing: '#ffb184', trunkCasing: '#efdcae', secondCasing: '#f4e8d3',
     motorway: '#ff8a30', trunk: '#ffe6a0', secondary: '#fffaf0', minor: '#ffffff', path: '#dcbe98',
+    motorwayFar: '#ffc9a4', trunkFar: '#fff2d6', secondaryFar: '#fffaf0',
     rail: '#c4b0d6', building: '#f0e4d0', building3d: '#f8efe0', buildingLine: '#d7c4a8',
     boundary: '#b6a8bd', label: '#3a2f43', halo: '#fdf8ef',
     accent: '#ff2e93', accent2: '#6ce8d8',
@@ -86,6 +87,7 @@ const THEMES = {
     aero: '#2a2e33', aeroLine: '#3d434a',
     roadCasing: '#101214', motorCasing: '#0a0b0c', trunkCasing: '#15181b', secondCasing: '#1b1f22',
     motorway: '#facc15', trunk: '#f3f4f6', secondary: '#d5dade', minor: '#8f969c', path: '#5c5245',
+    motorwayFar: '#8a7a35', trunkFar: '#c9d0d6', secondaryFar: '#8e969d',
     rail: '#5c626a', building: '#3a3f45', building3d: '#4a5057', buildingLine: '#1b1e21',
     boundary: '#6d757d', label: '#eef2f6', halo: '#0b0d10',
     accent: '#a855f7', accent2: '#facc15',
@@ -207,6 +209,11 @@ function cloneStyle(s) {
   return JSON.parse(JSON.stringify(s));
 }
 
+function zoomTint(far, near) {
+  if (!far || far === near) return near;
+  return ['interpolate', ['linear'], ['zoom'], 5, far, 10, near];
+}
+
 function theme3dOpacity(t) { return t.bg === '#1e2124' ? 0.92 : 0.9; }
 
 function paintForLayer(id, type, t) {
@@ -250,9 +257,9 @@ function paintForLayer(id, type, t) {
     if (id.includes('secondary_tertiary')) return { 'line-color': t.secondCasing };
     return { 'line-color': t.roadCasing };
   }
-  if (id.includes('motorway')) return { 'line-color': t.motorway };
-  if (id.includes('trunk_primary')) return { 'line-color': t.trunk };
-  if (id.includes('secondary_tertiary')) return { 'line-color': t.secondary };
+  if (id.includes('motorway')) return { 'line-color': zoomTint(t.motorwayFar, t.motorway) };
+  if (id.includes('trunk_primary')) return { 'line-color': zoomTint(t.trunkFar, t.trunk) };
+  if (id.includes('secondary_tertiary')) return { 'line-color': zoomTint(t.secondaryFar, t.secondary) };
   if (id.includes('rail')) return { 'line-color': t.rail };
   if (id.includes('path_pedestrian')) return { 'line-color': t.path, 'line-opacity': 0.7 };
   if (id.includes('minor') || id.includes('service_track')) return { 'line-color': t.minor, 'line-opacity': 0.92 };
@@ -705,7 +712,7 @@ function setCourse(guide) {
   map.fitBounds(bounds, {
     padding: mapPadding(),
     duration: reduceMotion ? 0 : 1400,
-    maxZoom: 12.2,
+    maxZoom: 14,
     pitch: 0,
     bearing: 0,
   });
