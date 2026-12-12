@@ -74,7 +74,7 @@ const THEMES = {
     aero: '#e8ddcb', aeroLine: '#d6c6ae',
     roadCasing: '#efe3d0', motorCasing: '#ffb184', trunkCasing: '#ffd79a', secondCasing: '#ffefbf',
     motorway: '#ff8a30', trunk: '#ffc94a', secondary: '#fff2c8', minor: '#ffffff', path: '#dcbe98',
-    rail: '#c4b0d6', building: '#eadfcc', building3d: '#e2d3b9', buildingLine: '#d3c0a4',
+    rail: '#c4b0d6', building: '#efe4d2', building3d: '#ece0ca', buildingLine: '#d8c6ab',
     boundary: '#b6a8bd', label: '#3a2f43', halo: '#fdf8ef',
     accent: '#ff2e93', accent2: '#6ce8d8',
   },
@@ -202,6 +202,8 @@ function cloneStyle(s) {
   return JSON.parse(JSON.stringify(s));
 }
 
+function theme3dOpacity(t) { return t.bg === '#1e2124' ? 0.92 : 0.9; }
+
 function paintForLayer(id, type, t) {
   if (id === 'background') return { 'background-color': t.bg };
   if (type === 'symbol') {
@@ -226,7 +228,11 @@ function paintForLayer(id, type, t) {
   if (id === 'aeroway_fill') return { 'fill-color': t.aero };
   if (id.startsWith('aeroway_')) return { 'line-color': t.aeroLine };
   if (id === 'building-3d') {
-    return { 'fill-extrusion-color': t.building3d, 'fill-extrusion-opacity': 0.82 };
+    return {
+      'fill-extrusion-color': t.building3d,
+      'fill-extrusion-opacity': theme3dOpacity(t),
+      'fill-extrusion-vertical-gradient': false,
+    };
   }
   if (id === 'building') {
     return { 'fill-color': t.building, 'fill-outline-color': t.buildingLine };
@@ -253,8 +259,12 @@ function paintForLayer(id, type, t) {
 function buildStyle(theme) {
   const t = THEMES[theme];
   const s = cloneStyle(styleTemplate);
+  s.light = { anchor: 'viewport', color: '#ffffff', intensity: 0.85 };
   s.layers = s.layers.filter(l => l.id !== 'natural_earth').map(l => {
-    if (l.id.startsWith('poi_r')) { l.layout = { ...(l.layout || {}), visibility: 'none' }; return l; }
+    if (l.id.startsWith('poi_r') || l.id === 'label_other') {
+      l.layout = { ...(l.layout || {}), visibility: 'none' };
+      return l;
+    }
     const p = paintForLayer(l.id, l.type, t);
     if (p) l.paint = { ...(l.paint || {}), ...p };
     return l;
@@ -439,7 +449,7 @@ function syncSector() {
   if (!map) return;
   const c = map.getCenter();
   const nc = nearestCity([c.lng, c.lat]);
-  const name = nc && nc.dist < 45 ? nc.key : 'KOREA';
+  const name = map.getZoom() < 8.8 ? 'KOREA' : (nc && nc.dist < 60 ? nc.key : 'KOREA');
   $('#sectorName').textContent = name;
   $('#sectorZoom').textContent = `z${map.getZoom().toFixed(1)}`;
 }
