@@ -782,7 +782,7 @@ function initMinimap() {
       container: 'minimap',
       style: buildMiniStyle(state.theme),
       center: map.getCenter(),
-      zoom: clamp(map.getZoom() - 3.2, 3.2, 10),
+      zoom: clamp(map.getZoom() - 1.6, 3.6, 12),
       interactive: false,
       attributionControl: false,
       dragRotate: false,
@@ -826,7 +826,7 @@ function syncMinimap(force) {
       if (!minimap.isStyleLoaded()) return;
       minimap.jumpTo({
         center: map.getCenter(),
-        zoom: clamp(map.getZoom() - 3.2, 3.2, 10),
+        zoom: clamp(map.getZoom() - 1.6, 3.6, 12),
       });
       const b = map.getBounds();
       const poly = [[
