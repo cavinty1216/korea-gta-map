@@ -198,6 +198,12 @@ function cloneStyle(s) {
 
 function paintForLayer(id, type, t) {
   if (id === 'background') return { 'background-color': t.bg };
+  if (type === 'symbol') {
+    if (id.startsWith('poi_r')) return null;
+    if (id === 'road_one_way_arrow' || id === 'road_one_way_arrow_opposite') return null;
+    return { 'text-color': t.label, 'text-halo-color': t.halo, 'text-halo-width': 1.15 };
+  }
+  if (type !== 'fill' && type !== 'line' && type !== 'fill-extrusion') return null;
   if (id === 'park') return { 'fill-color': t.park, 'fill-outline-color': t.parkLine };
   if (id === 'park_outline') return { 'line-color': t.parkLine };
   if (id === 'landuse_residential') return { 'fill-color': t.residential };
@@ -235,10 +241,6 @@ function paintForLayer(id, type, t) {
   if (id.includes('path_pedestrian')) return { 'line-color': t.path, 'line-opacity': 0.7 };
   if (id.includes('minor') || id.includes('service_track')) return { 'line-color': t.minor, 'line-opacity': 0.92 };
 
-  if (type === 'symbol') {
-    if (id.startsWith('poi_')) return null;
-    return { 'text-color': t.label, 'text-halo-color': t.halo, 'text-halo-width': 1.15 };
-  }
   return null;
 }
 
