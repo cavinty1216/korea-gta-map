@@ -531,7 +531,7 @@ body[data-theme="gta5"] .pin { background: #000; border-width: 2px; box-shadow: 
   .city-cluster { padding: 4px 8px; min-height: 34px; }
   #sector { display: none; }
   #panel { left: 8px; right: 8px; width: auto; top: 108px; max-height: calc(100vh - 190px); }
-  #toolbar { top: 118px; transform: none; }
+  #toolbar { top: 122px; transform: none; }
   #infocard { top: auto; bottom: 8px; right: 8px; width: 340px; max-width: calc(100vw - 16px); }
   #routecard { bottom: 100px; }
   #attrib { display: none; }
@@ -550,15 +550,15 @@ body[data-theme="gta5"] .pin { background: #000; border-width: 2px; box-shadow: 
   .icon-btn { width: 30px; height: 30px; font-size: 10px; }
   #viewIco { font-size: 11px; }
   .tab { padding: 5px 12px; font-size: 10px; letter-spacing: .16em; }
-  #toolbar { top: 112px; left: 7px; padding: 5px; gap: 4px; max-height: calc(100vh - 240px); }
+  #toolbar { top: 124px; left: 7px; padding: 5px; gap: 4px; max-height: calc(100vh - 240px); }
   .tool { width: 30px; height: 30px; font-size: 14px; }
   .tool[title]:hover::after { display: none; }
   #miniWrap { width: 86px; height: 86px; left: 8px; bottom: 8px; border-width: 2px; }
   .mini-label { font-size: 7px; padding: 1px 4px; }
-  #keyhud { right: 8px; bottom: 8px; width: 178px; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .key { padding: 6px 7px; gap: 5px; }
+  #keyhud { right: 8px; bottom: 8px; width: 138px; grid-template-columns: 1fr; gap: 3px; }
+  .key { padding: 5px 6px; gap: 4px; }
   .key i { width: 14px; height: 14px; font-size: 8px; }
-  .key b { font-size: 8px; letter-spacing: .04em; }
+  .key b { font-size: 7.6px; letter-spacing: .02em; }
   #routecard { left: 8px; right: 8px; bottom: 92px; width: auto; transform: none; max-width: none; padding: 9px 11px; }
   .rc-stats strong { font-size: 15px; }
   #infocard { left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; max-height: 66vh; overflow-y: auto; padding: 14px; }

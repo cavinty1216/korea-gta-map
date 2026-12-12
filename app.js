@@ -392,7 +392,7 @@ async function boot() {
       container: 'map',
       style: buildStyle(state.theme),
       center: [127.72, 36.05],
-      zoom: innerWidth < 700 ? 6.0 : 7.0,
+      zoom: innerWidth < 700 ? 5.25 : 7.0,
       pitch: state.is3d ? 18 : 0,
       bearing: -4,
       maxPitch: 72,
@@ -1012,7 +1012,7 @@ function faceNorth() {
 function recenter() {
   if (!map) return;
   map.flyTo({
-    center: [127.72, 36.05], zoom: innerWidth < 700 ? 6.0 : 7.0,
+    center: [127.72, 36.05], zoom: innerWidth < 700 ? 5.25 : 7.0,
     pitch: state.is3d ? 18 : 0, bearing: 0,
     duration: reduceMotion ? 0 : 1500, essential: true,
   });
