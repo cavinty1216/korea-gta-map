@@ -38,6 +38,12 @@ const CITIES = {
 };
 const CITY_ORDER = ['SEOUL', 'SUWON', 'BUSAN', 'INCHEON', 'JEJU', 'GYEONGJU', 'GANGNEUNG', 'DAEJEON', 'JEONJU', 'DAEGU', 'GWANGJU', 'CHUNCHEON'];
 
+function homeView() {
+  return innerWidth < 700
+    ? { center: [127.9, 36.0], zoom: 6.0 }
+    : { center: [127.72, 36.05], zoom: 7.0 };
+}
+
 const CITY_REP = {
   SEOUL: 'gyeongbokgung', SUWON: 'hwaseong-haenggung', BUSAN: 'haeundae', INCHEON: 'songdo',
   JEJU: 'seongsan', GYEONGJU: 'bulguksa', GANGNEUNG: 'gyeongpo', DAEJEON: 'sungsimdang',
@@ -391,8 +397,8 @@ async function boot() {
     map = new maplibregl.Map({
       container: 'map',
       style: buildStyle(state.theme),
-      center: [127.72, 36.05],
-      zoom: innerWidth < 700 ? 5.25 : 7.0,
+      center: homeView().center,
+      zoom: homeView().zoom,
       pitch: state.is3d ? 18 : 0,
       bearing: -4,
       maxPitch: 72,
@@ -1012,7 +1018,7 @@ function faceNorth() {
 function recenter() {
   if (!map) return;
   map.flyTo({
-    center: [127.72, 36.05], zoom: innerWidth < 700 ? 5.25 : 7.0,
+    center: homeView().center, zoom: homeView().zoom,
     pitch: state.is3d ? 18 : 0, bearing: 0,
     duration: reduceMotion ? 0 : 1500, essential: true,
   });
