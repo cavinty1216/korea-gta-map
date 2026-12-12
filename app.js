@@ -283,6 +283,17 @@ function buildStyle(theme) {
   return s;
 }
 
+function buildMiniStyle(theme) {
+  const s = buildStyle(theme);
+  s.layers = s.layers.map(l => {
+    if (/^label_(country|state)/.test(l.id) || l.id === 'water_name_point_label') {
+      l.layout = { ...(l.layout || {}), visibility: 'none' };
+    }
+    return l;
+  });
+  return s;
+}
+
 function applyThemeToMap(m, theme) {
   if (!m || !m.getStyle || !m.getStyle()) return;
   const t = THEMES[theme];
@@ -736,7 +747,7 @@ function initMinimap() {
   try {
     minimap = new maplibregl.Map({
       container: 'minimap',
-      style: buildStyle(state.theme),
+      style: buildMiniStyle(state.theme),
       center: map.getCenter(),
       zoom: clamp(map.getZoom() - 3.2, 3.2, 10),
       interactive: false,

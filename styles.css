@@ -606,3 +606,10 @@ body[data-theme="gta5"] #toolbar .tool.is-active span { color: #000; }
 .pin.maplibregl-marker, .pin-temp.maplibregl-marker { z-index: 12; }
 .pin.maplibregl-marker:hover { z-index: 14; }
 .pin.maplibregl-marker.is-active { z-index: 15; }
+
+/* far-zoom blips: coloured dots instead of hollow rings */
+body[data-zoom-band="far"] .pin {
+  background: var(--pin-c, #ffd166);
+  border-color: rgba(6, 12, 24, 0.85);
+}
+body[data-zoom-band="far"] .pin.is-active { background: var(--pin-c, #ffd166); box-shadow: 0 0 0 3px var(--accent), 0 0 20px var(--accent); }
