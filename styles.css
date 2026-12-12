@@ -600,3 +600,9 @@ body[data-theme="gta5"] #toolbar .tool.is-active span { color: #000; }
 #btnWayMode span { color: var(--accent-2); font-size: 16px; }
 #btnWayMode.is-active span { color: #fff; }
 #btnZoomIn span, #btnZoomOut span { font-size: 16px; color: var(--text); }
+
+/* keep DOM markers above the WebGL canvas for hit-testing */
+.maplibregl-canvas { z-index: 0; }
+.pin.maplibregl-marker, .pin-temp.maplibregl-marker { z-index: 12; }
+.pin.maplibregl-marker:hover { z-index: 14; }
+.pin.maplibregl-marker.is-active { z-index: 15; }
