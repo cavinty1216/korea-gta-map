@@ -23,28 +23,28 @@ function mapPadding() {
 
 /* ---------------------------------------------------------------- cities */
 const CITIES = {
-  SEOUL:      { label: '서울',   center: [126.990, 37.552], zoom: 11.3, pitch: 56, bearing: -14 },
-  SUWON:      { label: '수원',   center: [127.020, 37.283], zoom: 12.6, pitch: 55, bearing: -18 },
-  BUSAN:      { label: '부산',   center: [129.070, 35.160], zoom: 11.6, pitch: 56, bearing: -12 },
-  INCHEON:    { label: '인천',   center: [126.590, 37.440], zoom: 11.2, pitch: 55, bearing: -16 },
-  JEJU:       { label: '제주',   center: [126.560, 33.380], zoom: 10.4, pitch: 52, bearing: -10 },
-  GYEONGJU:   { label: '경주',   center: [129.220, 35.830], zoom: 12.2, pitch: 55, bearing: -20 },
-  GANGNEUNG:  { label: '강릉',   center: [128.900, 37.780], zoom: 11.6, pitch: 55, bearing: -14 },
-  DAEJEON:    { label: '대전',   center: [127.400, 36.350], zoom: 11.7, pitch: 55, bearing: -16 },
-  JEONJU:     { label: '전주',   center: [127.150, 35.820], zoom: 12.2, pitch: 55, bearing: -14 },
-  DAEGU:      { label: '대구',   center: [128.590, 35.870], zoom: 11.6, pitch: 55, bearing: -12 },
-  GWANGJU:    { label: '광주',   center: [126.920, 35.150], zoom: 11.6, pitch: 55, bearing: -14 },
-  CHUNCHEON:  { label: '춘천',   center: [127.730, 37.880], zoom: 12.0, pitch: 55, bearing: -14 },
+  SEOUL:      { label: '서울',   center: [126.990, 37.552], zoom: 13.0, pitch: 52, bearing: -14 },
+  SUWON:      { label: '수원',   center: [127.024, 37.283], zoom: 13.9, pitch: 54, bearing: -18 },
+  BUSAN:      { label: '부산',   center: [129.075, 35.150], zoom: 13.1, pitch: 52, bearing: -12 },
+  INCHEON:    { label: '인천',   center: [126.610, 37.450], zoom: 13.0, pitch: 52, bearing: -16 },
+  JEJU:       { label: '제주',   center: [126.520, 33.380], zoom: 11.4, pitch: 50, bearing: -10 },
+  GYEONGJU:   { label: '경주',   center: [129.230, 35.825], zoom: 13.3, pitch: 52, bearing: -20 },
+  GANGNEUNG:  { label: '강릉',   center: [128.900, 37.790], zoom: 13.2, pitch: 52, bearing: -14 },
+  DAEJEON:    { label: '대전',   center: [127.400, 36.350], zoom: 13.2, pitch: 52, bearing: -16 },
+  JEONJU:     { label: '전주',   center: [127.150, 35.817], zoom: 13.6, pitch: 53, bearing: -14 },
+  DAEGU:      { label: '대구',   center: [128.590, 35.870], zoom: 13.1, pitch: 52, bearing: -12 },
+  GWANGJU:    { label: '광주',   center: [126.920, 35.150], zoom: 13.1, pitch: 52, bearing: -14 },
+  CHUNCHEON:  { label: '춘천',   center: [127.760, 37.880], zoom: 12.9, pitch: 52, bearing: -14 },
 };
 const CITY_ORDER = ['SEOUL', 'SUWON', 'BUSAN', 'INCHEON', 'JEJU', 'GYEONGJU', 'GANGNEUNG', 'DAEJEON', 'JEONJU', 'DAEGU', 'GWANGJU', 'CHUNCHEON'];
 
 const CATS = {
-  landmark: { label: 'LANDMARK', icon: '🏛', color: '#ffd166' },
-  food:     { label: 'FOOD',     icon: '🍜', color: '#ff6b6b' },
-  play:     { label: 'PLAY',     icon: '🎡', color: '#b06bff' },
-  nature:   { label: 'NATURE',   icon: '🌲', color: '#46d98f' },
-  shop:     { label: 'SHOP',     icon: '🛍', color: '#46b9f0' },
-  transit:  { label: 'TRANSIT',  icon: '🚉', color: '#ff8fc7' },
+  landmark: { label: 'LANDMARK', icon: '🏛', glyph: 'L', color: '#ffd166' },
+  food:     { label: 'FOOD',     icon: '🍜', glyph: 'F', color: '#ff6b6b' },
+  play:     { label: 'PLAY',     icon: '🎡', glyph: 'P', color: '#b06bff' },
+  nature:   { label: 'NATURE',   icon: '🌲', glyph: 'N', color: '#46d98f' },
+  shop:     { label: 'SHOP',     icon: '🛍', glyph: 'S', color: '#46b9f0' },
+  transit:  { label: 'TRANSIT',  icon: '🚉', glyph: 'T', color: '#ff8fc7' },
 };
 
 const GUIDES = [
@@ -61,14 +61,14 @@ const GUIDES = [
 /* ---------------------------------------------------------------- theme palettes */
 const THEMES = {
   gta6: {
-    bg: '#f4ede2', water: '#8edcec', waterway: '#79d3e6',
-    park: '#bfe9c9', parkLine: '#6fcf8b', wood: '#a9e0b4', grass: '#c9ecba',
-    ice: '#e9f6fb', wetland: '#a8ddc9', sand: '#f7e8c3',
-    residential: '#ede2d2', institution: '#e6e6d8', pitch: '#d8ecd2',
-    aero: '#ece3d6', aeroLine: '#dccfbd',
-    roadCasing: '#f6ede0', motorCasing: '#f7b487', trunkCasing: '#ffdca8', secondCasing: '#fff1c9',
-    motorway: '#ff9a3d', trunk: '#ffd166', secondary: '#fff4cf', minor: '#ffffff', path: '#e3c9a8',
-    rail: '#c9b6d8', building: '#e9ddcb', building3d: '#e2d3bd', buildingLine: '#d6c6ae',
+    bg: '#f1e7d6', water: '#83d7ea', waterway: '#6fcede',
+    park: '#b7e6c2', parkLine: '#5fc684', wood: '#a2dcae', grass: '#c4e9b4',
+    ice: '#e9f6fb', wetland: '#a2dac5', sand: '#f5e4ba',
+    residential: '#e8dcc7', institution: '#e4e2d0', pitch: '#d3eacb',
+    aero: '#e8ddcb', aeroLine: '#d6c6ae',
+    roadCasing: '#efe3d0', motorCasing: '#ffb184', trunkCasing: '#ffd79a', secondCasing: '#ffefbf',
+    motorway: '#ff8a30', trunk: '#ffc94a', secondary: '#fff2c8', minor: '#ffffff', path: '#dcbe98',
+    rail: '#c4b0d6', building: '#f7efe2', building3d: '#efe3cf', buildingLine: '#dccbb0',
     boundary: '#b6a8bd', label: '#3a2f43', halo: '#fdf8ef',
     accent: '#ff2e93', accent2: '#6ce8d8',
   },
@@ -353,9 +353,9 @@ async function boot() {
     map = new maplibregl.Map({
       container: 'map',
       style: buildStyle(state.theme),
-      center: [127.9, 36.35],
-      zoom: 6.5,
-      pitch: state.is3d ? 38 : 0,
+      bounds: KOREA_BOUNDS,
+      fitBoundsOptions: { padding: mapPadding(), maxZoom: 8.6 },
+      pitch: state.is3d ? 22 : 0,
       bearing: -6,
       maxPitch: 72,
       minZoom: 4.6,
@@ -456,7 +456,7 @@ function buildMarkers() {
     el.dataset.id = spot.id;
     el.style.setProperty('--pin-c', cat.color);
     el.setAttribute('aria-label', `${spot.ko} — ${spot.en}`);
-    el.innerHTML = `<span class="pin-dot">${cat.icon}</span><span class="pin-label">${escapeHtml(spot.ko)}</span>`;
+    el.innerHTML = `<span class="pin-dot">${cat.glyph}</span><span class="pin-label">${escapeHtml(spot.ko)}</span>`;
     el.addEventListener('click', ev => {
       ev.stopPropagation();
       selectSpot(spot);
@@ -517,8 +517,8 @@ function selectSpot(spot, opts = {}) {
 
   map.flyTo({
     center: [spot.lon, spot.lat],
-    zoom: opts.zoom || Math.max(map.getZoom(), 13.6),
-    pitch: state.is3d ? 58 : 0,
+    zoom: opts.zoom || Math.max(map.getZoom(), 14.2),
+    pitch: state.is3d ? 54 : 0,
     bearing: map.getBearing(),
     duration: reduceMotion ? 0 : 1300,
     essential: true,
@@ -693,7 +693,7 @@ function initMinimap() {
       container: 'minimap',
       style: buildStyle(state.theme),
       center: map.getCenter(),
-      zoom: clamp(map.getZoom() - 4, 2.6, 9),
+      zoom: clamp(map.getZoom() - 3.2, 3.2, 10),
       interactive: false,
       attributionControl: false,
       dragRotate: false,
@@ -737,7 +737,7 @@ function syncMinimap(force) {
       if (!minimap.isStyleLoaded()) return;
       minimap.jumpTo({
         center: map.getCenter(),
-        zoom: clamp(map.getZoom() - 4, 2.6, 9),
+        zoom: clamp(map.getZoom() - 3.2, 3.2, 10),
       });
       const b = map.getBounds();
       const poly = [[
@@ -955,8 +955,8 @@ function faceNorth() {
 
 function recenter() {
   if (!map) return;
-  map.flyTo({
-    center: [127.9, 36.35], zoom: 6.5, pitch: state.is3d ? 38 : 0, bearing: -6,
+  map.fitBounds(KOREA_BOUNDS, {
+    padding: mapPadding(), maxZoom: 8.6, pitch: state.is3d ? 22 : 0, bearing: 0,
     duration: reduceMotion ? 0 : 1500, essential: true,
   });
   closeCard();

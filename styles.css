@@ -587,3 +587,8 @@ body[data-zoom-band="far"] .pin {
 }
 body[data-zoom-band="far"] .pin-label { display: none; }
 body[data-zoom-band="far"] .pin.is-active { transform: scale(1.5); }
+
+/* pin glyph letters */
+.pin-dot { font-size: 11.5px; font-weight: 900; line-height: 1; color: #fff; font-family: var(--hud-font); }
+body[data-theme="gta5"] .pin-dot { color: var(--pin-c); }
+body[data-zoom-band="far"] .pin .pin-dot { font-size: 0; }
