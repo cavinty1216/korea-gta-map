@@ -231,8 +231,6 @@ function paintForLayer(id, type, t) {
     return {
       'fill-extrusion-color': t.building3d,
       'fill-extrusion-opacity': theme3dOpacity(t),
-      'fill-extrusion-ambient-occlusion-intensity': 0.08,
-      'fill-extrusion-ambient-occlusion-radius': 2,
     };
   }
   if (id === 'building') {
@@ -399,6 +397,7 @@ async function boot() {
     if (!state.is3d) map.setPitch(0);
     syncSector();
     onZoomForLabels();
+    setTimeout(() => { syncSector(); onZoomForLabels(); syncMinimap(true); }, 600);
     setTimeout(() => {
       setProgress(100, 'READY');
       $('#loader').classList.add('is-done');
