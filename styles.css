@@ -486,12 +486,12 @@ body[data-theme="gta5"] #toast { border-radius: 0; border: 2px solid #facc15; }
   border-radius: var(--pin-shape, 50%);
   box-shadow: 0 0 0 2px rgba(0,0,0,.4), 0 6px 14px rgba(0,0,0,.45);
   font-size: 14px; line-height: 1;
-  transition: transform .16s ease, box-shadow .16s ease, opacity .2s;
+  transition: scale .16s ease, box-shadow .16s ease, opacity .2s;
   will-change: transform;
 }
 body[data-theme="gta5"] .pin { background: #000; border-width: 2px; box-shadow: 0 0 0 1px #000, 0 4px 10px rgba(0,0,0,.6); }
-.pin:hover { transform: scale(1.15); z-index: 5; }
-.pin.is-active { transform: scale(1.3); z-index: 6; box-shadow: 0 0 0 3px var(--accent), 0 0 22px var(--accent); }
+.pin:hover { scale: 1.15; z-index: 5; }
+.pin.is-active { scale: 1.3; z-index: 6; box-shadow: 0 0 0 3px var(--accent), 0 0 22px var(--accent); }
 .pin.in-course { box-shadow: 0 0 0 3px var(--gold), 0 0 20px var(--gold); }
 .pin.is-fav::after {
   content: "★"; position: absolute; right: -5px; top: -6px; font-size: 9px; color: var(--gold);
@@ -511,7 +511,7 @@ body[data-theme="gta5"] .pin { background: #000; border-width: 2px; box-shadow: 
   box-shadow: 0 0 0 4px rgba(108,232,216,.25), 0 0 16px var(--accent-2);
   animation: tempPop .3s ease-out;
 }
-@keyframes tempPop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes tempPop { from { scale: .2; opacity: 0; } to { scale: 1; opacity: 1; } }
 
 /* ---------------- RESPONSIVE ---------------- */
 @media (max-width: 1080px) {
@@ -586,7 +586,7 @@ body[data-zoom-band="far"] .pin {
   box-shadow: 0 0 0 2px rgba(0,0,0,.35), 0 0 10px rgba(0,0,0,.4);
 }
 body[data-zoom-band="far"] .pin-label { display: none; }
-body[data-zoom-band="far"] .pin.is-active { transform: scale(1.5); }
+body[data-zoom-band="far"] .pin.is-active { scale: 1.5; }
 
 /* pin glyph letters */
 .pin-dot { font-size: 11.5px; font-weight: 900; line-height: 1; color: #fff; font-family: var(--hud-font); }
