@@ -754,9 +754,14 @@ function setCourse(guide) {
     el.style.zIndex = idx >= 0 ? 4 : '';
   }
 
-  flyToPoints(pts.map(p => [p.lon, p.lat]), { maxZoom: 14, duration: 1400 });
+  flyToPoints(pts.map(p => [p.lon, p.lat]), { maxZoom: 14.2, duration: 1400 });
 
   $$('.guide-card').forEach(c => c.classList.toggle('is-active', c.dataset.guide === guide.id));
+  // give the course the whole stage: drop any old route and fold the panel away
+  state.waypoint = null;
+  if (map.getSource('route')) map.getSource('route').setData(EMPTY_FC);
+  $('#routecard').classList.add('hidden');
+  closePanel();
   toast(`코스 로드 — ${guide.title} (${pts.length} 스팟)`);
   blip(520, 0.1, 'triangle', 0.04);
   closeCard();
