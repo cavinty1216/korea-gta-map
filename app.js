@@ -38,10 +38,16 @@ const CITIES = {
 };
 const CITY_ORDER = ['SEOUL', 'SUWON', 'BUSAN', 'INCHEON', 'JEJU', 'GYEONGJU', 'GANGNEUNG', 'DAEJEON', 'JEONJU', 'DAEGU', 'GWANGJU', 'CHUNCHEON'];
 
+const HOME_BOUNDS = [[125.85, 33.1], [129.7, 38.45]];
+
+function homePadding() {
+  if (innerWidth <= 640) return { top: 132, bottom: 122, left: 54, right: 54 };
+  if (innerWidth <= 900) return { top: 132, bottom: 122, left: 84, right: 64 };
+  return { top: 84, bottom: 126, left: 96, right: 76 };
+}
+
 function homeView() {
-  return innerWidth < 700
-    ? { center: [127.9, 36.0], zoom: 6.0 }
-    : { center: [127.72, 36.05], zoom: 7.0 };
+  return { center: [127.78, 35.95], zoom: innerWidth < 700 ? 5.9 : 6.8 };
 }
 
 const CITY_REP = {
@@ -292,7 +298,7 @@ function buildStyle(theme) {
 function buildMiniStyle(theme) {
   const s = buildStyle(theme);
   s.layers = s.layers.map(l => {
-    if (/^label_(country|state)/.test(l.id) || l.id === 'water_name_point_label') {
+    if (l.type === 'symbol') {
       l.layout = { ...(l.layout || {}), visibility: 'none' };
     }
     return l;
@@ -397,10 +403,10 @@ async function boot() {
     map = new maplibregl.Map({
       container: 'map',
       style: buildStyle(state.theme),
-      center: homeView().center,
-      zoom: homeView().zoom,
-      pitch: state.is3d ? 18 : 0,
-      bearing: -4,
+      bounds: HOME_BOUNDS,
+      fitBoundsOptions: { padding: homePadding() },
+      pitch: 0,
+      bearing: 0,
       maxPitch: 72,
       minZoom: 4.6,
       maxZoom: 18,
@@ -1017,10 +1023,9 @@ function faceNorth() {
 
 function recenter() {
   if (!map) return;
-  map.flyTo({
-    center: homeView().center, zoom: homeView().zoom,
-    pitch: state.is3d ? 18 : 0, bearing: 0,
-    duration: reduceMotion ? 0 : 1500, essential: true,
+  map.fitBounds(HOME_BOUNDS, {
+    padding: homePadding(), pitch: 0, bearing: 0,
+    duration: reduceMotion ? 0 : 1400, essential: true,
   });
   closeCard();
   clearCourse();
