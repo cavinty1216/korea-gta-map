@@ -205,6 +205,12 @@ function escapeHtml(s) {
 }
 
 /* ---------------------------------------------------------------- clock */
+function pruneMobileChrome() {
+  const at = $('#attrib');
+  if (!at) return;
+  if (innerWidth < 900) at.remove();
+}
+
 function clockTick() {
   const now = new Date();
   const timeFmt = new Intl.DateTimeFormat('en-GB', {
@@ -409,6 +415,7 @@ function addOverlayLayers() {
 
 /* ---------------------------------------------------------------- map init */
 async function boot() {
+  pruneMobileChrome();
   clockTick();
   setInterval(clockTick, 1000);
   buildCitySelect();
