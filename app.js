@@ -38,12 +38,12 @@ const CITIES = {
 };
 const CITY_ORDER = ['SEOUL', 'SUWON', 'BUSAN', 'INCHEON', 'JEJU', 'GYEONGJU', 'GANGNEUNG', 'DAEJEON', 'JEONJU', 'DAEGU', 'GWANGJU', 'CHUNCHEON'];
 
-const HOME_BOUNDS = [[125.85, 33.1], [129.7, 38.45]];
+const HOME_BOUNDS = [[125.9, 33.25], [129.7, 38.4]];
 
 function homePadding() {
-  if (innerWidth <= 640) return { top: 132, bottom: 122, left: 54, right: 54 };
-  if (innerWidth <= 900) return { top: 132, bottom: 122, left: 84, right: 64 };
-  return { top: 84, bottom: 126, left: 96, right: 76 };
+  if (innerWidth <= 640) return { top: 122, bottom: 96, left: 40, right: 40 };
+  if (innerWidth <= 900) return { top: 118, bottom: 90, left: 56, right: 48 };
+  return { top: 64, bottom: 64, left: 64, right: 64 };
 }
 
 function homeView() {
