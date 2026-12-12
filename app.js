@@ -245,6 +245,11 @@ function pruneMobileChrome() {
   if (innerWidth < 900) at.remove();
 }
 
+function syncChromeVars() {
+  const bar = $('#topbar');
+  if (bar) document.documentElement.style.setProperty('--topbar-h', `${Math.round(bar.offsetHeight)}px`);
+}
+
 function clockTick() {
   const now = new Date();
   const timeFmt = new Intl.DateTimeFormat('en-GB', {
@@ -641,6 +646,9 @@ async function boot() {
   pruneMobileChrome();
   clockTick();
   setInterval(clockTick, 1000);
+  syncChromeVars();
+  addEventListener('resize', syncChromeVars);
+  setTimeout(syncChromeVars, 400);
   buildCitySelect();
   buildGuideCards();
   buildLayerPanel();
@@ -718,7 +726,7 @@ async function boot() {
   });
 
   onZoomForLabels();
-  window.addEventListener('resize', () => { try { map && map.resize(); minimap && minimap.resize(); } catch (e) {} });
+  window.addEventListener('resize', () => { try { map && map.resize(); minimap && minimap.resize(); } catch (e) {} syncChromeVars(); });
 }
 
 function setProgress(pct, text) {

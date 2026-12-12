@@ -531,7 +531,7 @@ body[data-theme="gta5"] .pin { background: #000; border-width: 2px; box-shadow: 
   .icon-btn { width: 34px; height: 34px; }
   .city-cluster { padding: 4px 8px; min-height: 34px; }
   #sector { display: none; }
-  #panel { left: 8px; right: 8px; width: auto; top: 108px; max-height: calc(100vh - 190px); }
+  #panel { left: 8px; right: 8px; width: auto; top: calc(var(--topbar-h, 100px) + 8px); max-height: calc(100vh - 190px); }
   #toolbar { top: 122px; transform: none; }
   #infocard { top: auto; bottom: 8px; right: 8px; width: 340px; max-width: calc(100vw - 16px); }
   #routecard { bottom: 100px; }
@@ -566,7 +566,7 @@ body[data-theme="gta5"] .pin { background: #000; border-width: 2px; box-shadow: 
   #infoTitle { font-size: 21px; }
   #infoDesc { font-size: 12px; }
   .panel-body { padding: 13px 12px; }
-  #panel { top: 104px; max-height: calc(100vh - 120px); }
+  #panel { top: calc(var(--topbar-h, 96px) + 8px); max-height: calc(100vh - 120px); }
   #toast { top: 108px; font-size: 10px; padding: 8px 12px; }
   .ld-logo { font-size: 26px; }
 }
@@ -700,12 +700,12 @@ body[data-satellite="on"] #sector::before {
 }
 
 @media (max-width: 860px) {
-  #layerPanel { top: 100px; right: 8px; width: min(280px, calc(100vw - 16px)); max-height: calc(100vh - 118px); overflow-y: auto; }
+  #layerPanel { top: calc(var(--topbar-h, 108px) + 8px); right: 8px; width: min(280px, calc(100vw - 16px)); max-height: calc(100vh - 118px); overflow-y: auto; }
 }
 @media (max-width: 640px) {
   .layers-btn { min-width: 30px; width: 30px; padding: 0; }
   .layers-btn .lb-txt { display: none; }
   .layers-btn .lb-ico { font-size: 13px; }
-  #layerPanel { top: 92px; width: min(266px, calc(100vw - 16px)); }
+  #layerPanel { top: calc(var(--topbar-h, 108px) + 6px); width: min(266px, calc(100vw - 16px)); }
   .lp-note { display: none; }
 }
