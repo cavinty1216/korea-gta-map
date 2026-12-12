@@ -74,7 +74,7 @@ const THEMES = {
     aero: '#e8ddcb', aeroLine: '#d6c6ae',
     roadCasing: '#efe3d0', motorCasing: '#ffb184', trunkCasing: '#ffd79a', secondCasing: '#ffefbf',
     motorway: '#ff8a30', trunk: '#ffc94a', secondary: '#fff2c8', minor: '#ffffff', path: '#dcbe98',
-    rail: '#c4b0d6', building: '#f7efe2', building3d: '#efe3cf', buildingLine: '#dccbb0',
+    rail: '#c4b0d6', building: '#eadfcc', building3d: '#e2d3b9', buildingLine: '#d3c0a4',
     boundary: '#b6a8bd', label: '#3a2f43', halo: '#fdf8ef',
     accent: '#ff2e93', accent2: '#6ce8d8',
   },
@@ -381,7 +381,13 @@ async function boot() {
     buildMarkers();
     initMinimap();
     applyThemeToMap(map, state.theme);
+    try {
+      if (map.getLayer('building-3d')) map.setLayerZoomRange('building-3d', 13.3, 22);
+      if (map.getLayer('building')) map.setLayerZoomRange('building', 13, 13.3);
+    } catch (e) {}
     if (!state.is3d) map.setPitch(0);
+    syncSector();
+    onZoomForLabels();
     setTimeout(() => {
       setProgress(100, 'READY');
       $('#loader').classList.add('is-done');
@@ -446,7 +452,6 @@ function onZoomForLabels() {
   if (band === lastZoomBand) return;
   lastZoomBand = band;
   document.body.dataset.zoomBand = band;
-  document.body.classList.toggle('show-labels', band === 'near');
   filterMarkers();
 }
 

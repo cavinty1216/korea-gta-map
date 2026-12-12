@@ -592,3 +592,11 @@ body[data-zoom-band="far"] .pin.is-active { transform: scale(1.5); }
 .pin-dot { font-size: 11.5px; font-weight: 900; line-height: 1; color: #fff; font-family: var(--hud-font); }
 body[data-theme="gta5"] .pin-dot { color: var(--pin-c); }
 body[data-zoom-band="far"] .pin .pin-dot { font-size: 0; }
+
+/* letter toolbar glyphs */
+#toolbar .tool span { font-size: 13px; font-weight: 900; letter-spacing: .02em; color: var(--text); font-family: var(--hud-font); }
+#toolbar .tool[data-cat="fav"] span { color: var(--gold); font-size: 15px; }
+body[data-theme="gta5"] #toolbar .tool.is-active span { color: #000; }
+#btnWayMode span { color: var(--accent-2); font-size: 16px; }
+#btnWayMode.is-active span { color: #fff; }
+#btnZoomIn span, #btnZoomOut span { font-size: 16px; color: var(--text); }

@@ -20,7 +20,7 @@ addEventListener('unhandledrejection', function (e) {
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1324'/%3E%3Cpath d='M50 16l7 21 21 7-21 7-7 21-7-21-21-7 21-7z' fill='%23ff2e93'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body data-theme="gta6">
 <div id="map" aria-label="대한민국 지도"></div>
@@ -70,15 +70,15 @@ addEventListener('unhandledrejection', function (e) {
 <!-- ================= LEFT TOOLBAR ================= -->
 <aside id="toolbar" aria-label="필터 · 도구">
   <button class="tool is-active" data-cat="all" title="전체 스팟"><span>◉</span></button>
-  <button class="tool" data-cat="landmark" title="랜드마크"><span>🏛</span></button>
-  <button class="tool" data-cat="food" title="맛집 / 카페"><span>🍜</span></button>
-  <button class="tool" data-cat="play" title="놀이 / 아케이드"><span>🎡</span></button>
-  <button class="tool" data-cat="nature" title="자연 / 공원"><span>🌲</span></button>
-  <button class="tool" data-cat="shop" title="쇼핑"><span>🛍</span></button>
-  <button class="tool" data-cat="transit" title="교통"><span>🚉</span></button>
+  <button class="tool" data-cat="landmark" title="랜드마크"><span>L</span></button>
+  <button class="tool" data-cat="food" title="맛집 / 카페"><span>F</span></button>
+  <button class="tool" data-cat="play" title="놀이 / 아케이드"><span>P</span></button>
+  <button class="tool" data-cat="nature" title="자연 / 공원"><span>N</span></button>
+  <button class="tool" data-cat="shop" title="쇼핑"><span>S</span></button>
+  <button class="tool" data-cat="transit" title="교통"><span>T</span></button>
   <button class="tool" data-cat="fav" title="즐겨찾기"><span>★</span></button>
   <span class="tool-div"></span>
-  <button class="tool" id="btnWayMode" title="웨이포인트 모드 — 지도 클릭으로 찍기"><span>📍</span></button>
+  <button class="tool" id="btnWayMode" title="웨이포인트 모드 — 지도 클릭으로 찍기"><span>⌖</span></button>
   <button class="tool" id="btnZoomIn" title="확대"><span>+</span></button>
   <button class="tool" id="btnZoomOut" title="축소"><span>−</span></button>
 </aside>
@@ -160,6 +160,6 @@ addEventListener('unhandledrejection', function (e) {
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
 <script src="spots.js?v=1"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
