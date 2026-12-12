@@ -479,13 +479,18 @@ function buildMarkers() {
     el.style.setProperty('--pin-c', cat.color);
     el.setAttribute('aria-label', `${spot.ko} — ${spot.en}`);
     el.innerHTML = `<span class="pin-dot">${cat.glyph}</span><span class="pin-label">${escapeHtml(spot.ko)}</span>`;
-    // keep MapLibre from starting a drag on the marker (it would capture the pointer
-    // and swallow the click's mouseup)
-    ['pointerdown', 'mousedown', 'touchstart'].forEach(type =>
-      el.addEventListener(type, ev => ev.stopPropagation(), { passive: true }));
-    el.addEventListener('click', ev => {
+    // MapLibre captures the pointer on mousedown, so the click's mouseup can land on the
+    // canvas and the button never gets a click event. Select on pointerdown instead.
+    el.addEventListener('pointerdown', ev => {
+      if (ev.button !== undefined && ev.button !== 0) return;
       ev.stopPropagation();
       selectSpot(spot);
+    }, { passive: true });
+    el.addEventListener('mousedown', ev => ev.stopPropagation());
+    el.addEventListener('touchstart', ev => ev.stopPropagation(), { passive: true });
+    el.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (!state.selected || state.selected.id !== spot.id) selectSpot(spot);
     });
     const mk = new maplibregl.Marker({ element: el, anchor: 'center', offset: [0, 0] })
       .setLngLat([spot.lon, spot.lat])
