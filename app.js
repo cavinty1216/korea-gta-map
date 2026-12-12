@@ -23,18 +23,18 @@ function mapPadding() {
 
 /* ---------------------------------------------------------------- cities */
 const CITIES = {
-  SEOUL:      { label: '서울',   center: [126.990, 37.552], zoom: 13.0, pitch: 52, bearing: -14 },
-  SUWON:      { label: '수원',   center: [127.024, 37.283], zoom: 13.9, pitch: 54, bearing: -18 },
-  BUSAN:      { label: '부산',   center: [129.075, 35.150], zoom: 13.1, pitch: 52, bearing: -12 },
-  INCHEON:    { label: '인천',   center: [126.610, 37.450], zoom: 13.0, pitch: 52, bearing: -16 },
+  SEOUL:      { label: '서울',   center: [126.990, 37.552], zoom: 14.0, pitch: 52, bearing: -14 },
+  SUWON:      { label: '수원',   center: [127.024, 37.283], zoom: 14.2, pitch: 54, bearing: -18 },
+  BUSAN:      { label: '부산',   center: [129.075, 35.150], zoom: 14.0, pitch: 52, bearing: -12 },
+  INCHEON:    { label: '인천',   center: [126.610, 37.450], zoom: 14.0, pitch: 52, bearing: -16 },
   JEJU:       { label: '제주',   center: [126.520, 33.380], zoom: 11.4, pitch: 50, bearing: -10 },
-  GYEONGJU:   { label: '경주',   center: [129.230, 35.825], zoom: 13.3, pitch: 52, bearing: -20 },
-  GANGNEUNG:  { label: '강릉',   center: [128.900, 37.790], zoom: 13.2, pitch: 52, bearing: -14 },
-  DAEJEON:    { label: '대전',   center: [127.400, 36.350], zoom: 13.2, pitch: 52, bearing: -16 },
-  JEONJU:     { label: '전주',   center: [127.150, 35.817], zoom: 13.6, pitch: 53, bearing: -14 },
-  DAEGU:      { label: '대구',   center: [128.590, 35.870], zoom: 13.1, pitch: 52, bearing: -12 },
-  GWANGJU:    { label: '광주',   center: [126.920, 35.150], zoom: 13.1, pitch: 52, bearing: -14 },
-  CHUNCHEON:  { label: '춘천',   center: [127.760, 37.880], zoom: 12.9, pitch: 52, bearing: -14 },
+  GYEONGJU:   { label: '경주',   center: [129.230, 35.825], zoom: 14.0, pitch: 52, bearing: -20 },
+  GANGNEUNG:  { label: '강릉',   center: [128.900, 37.790], zoom: 14.0, pitch: 52, bearing: -14 },
+  DAEJEON:    { label: '대전',   center: [127.400, 36.350], zoom: 14.0, pitch: 52, bearing: -16 },
+  JEONJU:     { label: '전주',   center: [127.150, 35.817], zoom: 14.2, pitch: 53, bearing: -14 },
+  DAEGU:      { label: '대구',   center: [128.590, 35.870], zoom: 14.0, pitch: 52, bearing: -12 },
+  GWANGJU:    { label: '광주',   center: [126.920, 35.150], zoom: 14.0, pitch: 52, bearing: -14 },
+  CHUNCHEON:  { label: '춘천',   center: [127.760, 37.880], zoom: 13.8, pitch: 52, bearing: -14 },
 };
 const CITY_ORDER = ['SEOUL', 'SUWON', 'BUSAN', 'INCHEON', 'JEJU', 'GYEONGJU', 'GANGNEUNG', 'DAEJEON', 'JEONJU', 'DAEGU', 'GWANGJU', 'CHUNCHEON'];
 
@@ -74,7 +74,7 @@ const THEMES = {
     aero: '#e8ddcb', aeroLine: '#d6c6ae',
     roadCasing: '#efe3d0', motorCasing: '#ffb184', trunkCasing: '#efdcae', secondCasing: '#f4e8d3',
     motorway: '#ff8a30', trunk: '#ffe6a0', secondary: '#fffaf0', minor: '#ffffff', path: '#dcbe98',
-    rail: '#c4b0d6', building: '#e5d6bd', building3d: '#e9ddc7', buildingLine: '#cfbb9b',
+    rail: '#c4b0d6', building: '#f0e4d0', building3d: '#f8efe0', buildingLine: '#d7c4a8',
     boundary: '#b6a8bd', label: '#3a2f43', halo: '#fdf8ef',
     accent: '#ff2e93', accent2: '#6ce8d8',
   },
@@ -86,7 +86,7 @@ const THEMES = {
     aero: '#2a2e33', aeroLine: '#3d434a',
     roadCasing: '#101214', motorCasing: '#0a0b0c', trunkCasing: '#15181b', secondCasing: '#1b1f22',
     motorway: '#facc15', trunk: '#f3f4f6', secondary: '#d5dade', minor: '#8f969c', path: '#5c5245',
-    rail: '#5c626a', building: '#34383d', building3d: '#3f444a', buildingLine: '#1b1e21',
+    rail: '#5c626a', building: '#3a3f45', building3d: '#4a5057', buildingLine: '#1b1e21',
     boundary: '#6d757d', label: '#eef2f6', halo: '#0b0d10',
     accent: '#a855f7', accent2: '#facc15',
   },
@@ -207,7 +207,7 @@ function theme3dOpacity(t) { return t.bg === '#1e2124' ? 0.92 : 0.9; }
 function paintForLayer(id, type, t) {
   if (id === 'background') return { 'background-color': t.bg };
   if (type === 'symbol') {
-    if (id.startsWith('poi_r')) return null;
+    if (id.startsWith('poi')) return null;
     if (id === 'road_one_way_arrow' || id === 'road_one_way_arrow_opposite') return null;
     return { 'text-color': t.label, 'text-halo-color': t.halo, 'text-halo-width': 1.15 };
   }
@@ -231,7 +231,8 @@ function paintForLayer(id, type, t) {
     return {
       'fill-extrusion-color': t.building3d,
       'fill-extrusion-opacity': theme3dOpacity(t),
-      'fill-extrusion-vertical-gradient': false,
+      'fill-extrusion-ambient-occlusion-intensity': 0.08,
+      'fill-extrusion-ambient-occlusion-radius': 2,
     };
   }
   if (id === 'building') {
@@ -259,9 +260,9 @@ function paintForLayer(id, type, t) {
 function buildStyle(theme) {
   const t = THEMES[theme];
   const s = cloneStyle(styleTemplate);
-  s.light = { anchor: 'viewport', color: '#ffffff', intensity: 0.85 };
+  s.light = { anchor: 'viewport', color: '#ffffff', intensity: 1.0 };
   s.layers = s.layers.filter(l => l.id !== 'natural_earth').map(l => {
-    if (l.id.startsWith('poi_r') || l.id === 'label_other') {
+    if (l.id.startsWith('poi') || l.id === 'label_other') {
       l.layout = { ...(l.layout || {}), visibility: 'none' };
       return l;
     }
@@ -392,8 +393,8 @@ async function boot() {
     initMinimap();
     applyThemeToMap(map, state.theme);
     try {
-      if (map.getLayer('building-3d')) map.setLayerZoomRange('building-3d', 13.3, 22);
-      if (map.getLayer('building')) map.setLayerZoomRange('building', 13, 13.3);
+      if (map.getLayer('building-3d')) map.setLayerZoomRange('building-3d', 14, 22);
+      if (map.getLayer('building')) map.setLayerZoomRange('building', 13, 14);
     } catch (e) {}
     if (!state.is3d) map.setPitch(0);
     syncSector();
